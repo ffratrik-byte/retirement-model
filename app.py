@@ -127,8 +127,8 @@ bridge_delta = bridge_med - bridge_target
 c2.metric(
     "Bridge fund at retirement",
     f"${bridge_med / 1e3:.0f}K",
-    delta=f"{'▲' if bridge_delta >= 0 else '▼'} ${abs(bridge_delta)/1e3:.0f}K vs $737K target",
-    delta_color="normal" if bridge_delta >= 0 else "inverse",
+    delta=f"${abs(bridge_delta)/1e3:.0f}K {'above' if bridge_delta >= 0 else 'below'} $737K target",
+    delta_color="off",
 )
 
 c3.metric(
@@ -142,8 +142,8 @@ sy = surplus_year(ass)
 c4.metric(
     "Income ≥ spend year",
     str(sy) if sy else "Never",
-    delta=f"Age {sy - 1981} (Frank)" if sy else "Increase SS or reduce spend",
-    delta_color="normal" if (sy and sy <= 2055) else "inverse",
+    delta=f"Age {sy - 1981} (Frank)" if sy else "Adjust SS or spending",
+    delta_color="off",
 )
 
 st.divider()
