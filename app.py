@@ -277,10 +277,10 @@ with tab_income:
         title="Annual Income Sources vs. Spending (Median Scenario, Real 2026 Dollars)",
         xaxis=dict(title="Year"),
         yaxis=dict(title="$K / year", tickprefix="$", ticksuffix="K"),
-        height=430,
-        margin=dict(l=10, r=10, t=45, b=10),
+        height=460,
+        margin=dict(l=10, r=10, t=45, b=90),
         hovermode="x unified",
-        legend=dict(orientation="h", y=1.12, x=0),
+        legend=dict(orientation="h", y=-0.18, x=0, yanchor="top"),
     )
     st.plotly_chart(fig2, use_container_width=True)
 
