@@ -1,0 +1,27 @@
+id,status,status_source,last_checked,year,trim,body,ext_color,int_color,miles,price,cpo,seller,location,vin,stock,damage_history,url,notes
+1,sold,user,2026-12-07,2022,Carrera 4S,Coupe,Aventurine Green,,,112999,yes,Porsche Birmingham,"Irondale, AL",,TNS220730,unknown,https://birmingham.porsche.com/en/inventory/porsche/porsche-911-carrera-4s-my22-preowned-9P2WMO,+$706 fees
+2,sold,user,2026-12-07,2022,Carrera S,Coupe,White,Red,15127,127920,no,Dealer (KBB),"Buford, GA",,,unknown,https://www.kbb.com/cars-for-sale/vehicle/760873095,Earlier seen at $131420
+3,unverified,search,2026-12-07,2022,Carrera 4,Coupe,,,23017,126703,yes,Porsche Birmingham,"Irondale, AL",,,unknown,https://birmingham.porsche.com/en/inventory/porsche/porsche-911-carrera-4-preowned-OGZ5G9,
+4,unverified,search,2026-12-07,2022,Carrera 4,Coupe,,,7956,126995,no,RP Exotics,"St. Louis, MO",,RPP-3876,unknown,https://rpexotics.com/inventory/2022-porsche-911-carrera-rpp-3876,
+5,unverified,search,2026-12-07,2024,Carrera,Coupe,GT Silver Metallic,Black,2137,131995,yes,Porsche Main Line,"Newtown Square, PA",,,unknown,https://main-line.porsche.com/en/inventory/porsche/porsche-911-carrera-my24-preowned-M7OOOM?page=2,1 owner
+6,unverified,search,2026-12-07,2022,Carrera,Coupe,,,31946,119992,yes,Porsche of Wallingford,"Wallingford, CT",,,unknown,https://finder.porsche.com/us/en-US/details/porsche-911-carrera-preowned-EKOP8E,
+7,unverified,search,2026-12-07,2022,Carrera,Coupe,,,21277,119499,yes,Porsche Arrowhead,"Peoria, AZ",,,unknown,https://arrowhead.porsche.com/en/inventory/porsche/porsche-911-carrera-preowned-QOP5R8,+$599 dealer fee
+8,unverified,search,2026-12-07,2023,Carrera 4,Coupe,,,9038,139900,yes,Porsche Dallas,"Dallas, TX",,,unknown,https://dallas.porsche.com/en/inventory/porsche/porsche-911-carrera-4-preowned-D45W3P,
+9,unverified,search,2026-12-07,2022,Carrera S,Coupe,,,,139999,,Porsche Bethesda,"Bethesda, MD",,,unknown,https://www.cars.com/shopping/porsche-911-2022/cabin_john-md/,Search page link
+10,unverified,search,2026-12-07,2022,Carrera,Coupe,,,3301,127574,yes,Porsche Cary,"Cary, NC",,,unknown,https://cary.porsche.com/en/inventory/porsche/porsche-911-carrera-preowned-059GPN,2 owners
+11,unverified,search,2026-12-07,2022,Carrera S,Cabriolet,White,,32553,138738,no,Lester Glenn,"Toms River, NJ",,,unknown,https://www.lesterglennchryslerdodgejeep.com/used/Porsche/2022-Porsche-911-3ea36abeac18518b4729f63beb50f122.htm,
+12,unverified,search,2026-12-07,2022,Carrera,Coupe,Shark Blue,,22089,111000,no,Millenia Motors,"Longwood, FL",WP0AA2A91NS205168,,unknown,https://vms.autorevo.com/ebrochure/7484897,Moved from Euclid OH listing - check VIN
+13,unverified,search,2026-12-07,2024,Carrera 4,Coupe,,,,146995,yes,Porsche Main Line,"Newtown Square, PA",,,unknown,https://main-line.porsche.com/en/inventory/porsche/porsche-911-carrera-4-my24-preowned-GE4ELQ,Over $140K
+14,unverified,search,2026-12-07,2024,Carrera,Coupe,GT Silver Metallic,,6768,146995,yes,Porsche Main Line,"Newtown Square, PA",,RS209825,unknown,https://main-line.porsche.com/en/inventory/porsche/porsche-911-carrera-my24-preowned-G7OEKQ,Over $140K
+15,unverified,search,2026-12-07,2022,Carrera,Coupe,,,10103,174198,yes,Porsche Tacoma,"Tacoma, WA",,,unknown,https://finder.porsche.com/us/en-US/details/porsche-911-carrera-my22-preowned-44379Q,Overpriced
+16,unverified,search,2026-12-07,2022,Carrera,Coupe,,,6504,133750,yes,MPH,,,,unknown,https://www.mph.com/autos/listing/2022/porsche/porsche-911--carrera/286113,
+17,unverified,search,2026-12-07,2022,Carrera,Coupe,,,14152,127220,,Capital One Auto Navigator dealer,"Plano, TX",WP0AA2A99NS206519,,unknown,https://www.capitalone.com/cars/vehicle-details/2022/Porsche/911/Carrera/WP0AA2A99NS206519,
+18,unverified,search,2026-12-07,2022,Carrera,Coupe,,,,123973,,Porsche Downtown LA,"Los Angeles, CA",,,unknown,https://downtownla.porsche.com/en/inventory/porsche/porsche-911-carrera-preowned-9P39WP,Price incl. fees
+19,unverified,search,2026-12-07,2023,Carrera S,Coupe,,,11601,150392,,Porsche Beachwood,"Beachwood, OH",,,unknown,https://beachwood.porsche.com/en/inventory/porsche/porsche-911-carrera-s-preowned-XZXM9E,Over $140K; 2 owners
+20,unverified,search,2026-12-07,2022,Carrera S,Coupe,,,6850,156490,,Porsche Main Line,"Newtown Square, PA",,,unknown,https://main-line.porsche.com/en/inventory/porsche/porsche-911-carrera-s-preowned-WK8EVD,Over $140K
+21,sold_comp,classic.com,2026-08,2022,Carrera,Coupe,,,,110000,no,Bring a Trailer auction,,,,unknown,https://www.classic.com/m/porsche/911/992/9921/carrera/coupe/year-2022/,Auction sale comp
+22,sold_comp,classic.com,2026-08-12,2022,Carrera,Coupe,,,,114000,no,Bring a Trailer auction,,,,unknown,https://www.classic.com/m/porsche/911/992/9921/carrera/coupe/year-2022/,Auction sale comp
+23,sold_comp,classic.com,2026-06-23,2022,Carrera,Coupe,,,,107000,no,Cars & Bids auction,,,,unknown,https://www.classic.com/m/porsche/911/992/9921/carrera/coupe/year-2022/,Auction sale comp
+24,sold_comp,classic.com,2026-03-18,2023,Carrera,Coupe,,,,125000,no,Cars & Bids auction,,,,unknown,https://www.classic.com/m/porsche/911/992/9921/carrera/year-2023/,Auction sale comp
+25,sold_comp,pcarmarket,,2023,Carrera S,Coupe,,,14100,128000,no,PCARMARKET (private),,,,unknown,https://www-backend.pcarmarket.com/auction/2023-porsche-911-carrera-s,7-speed manual; auction sale comp
+26,sold_comp,carsandbids,2026-04-22,2023,Carrera T,Coupe,,,2800,123500,no,Cars & Bids auction,,,,unknown,https://www.classic.com/m/porsche/911/992/9921/carrera-t/year-2023/,Manual; auction sale comp
