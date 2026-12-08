@@ -38,22 +38,17 @@
 
   <section class="pt-card" id="history">
     <h2>Sale prices over time</h2>
-    <p class="pt-sub">Each dot is one auction result; the line is the median of the trailing six months. Hollow dots were high bids that didn't meet reserve.</p>
+    <p class="pt-sub">2022-or-newer cars only. Each dot is one auction result (hover for its model year); the line is the median of the trailing six months. Hollow dots were high bids that didn't meet reserve.</p>
     <div class="pt-bar">
       <label for="trimSel">Model and trim</label>
       <select class="dash-select" id="trimSel" aria-label="Model and trim">
-        <option value="911 992.1|Carrera" selected>911 (992.1) Carrera</option>
-        <option value="911 992.1|Carrera 4">911 (992.1) Carrera 4</option>
-        <option value="911 992.1|Carrera T">911 (992.1) Carrera T</option>
-        <option value="911 992.1|Carrera S">911 (992.1) Carrera S</option>
-        <option value="911 992.1|Carrera 4S">911 (992.1) Carrera 4S</option>
-        <option value="911 992.1|Carrera GTS">911 (992.1) Carrera GTS</option>
-        <option value="911 991.2|Carrera">911 (991.2) Carrera</option>
-        <option value="911 991.2|Carrera T">911 (991.2) Carrera T</option>
-        <option value="911 991.2|Carrera S">911 (991.2) Carrera S</option>
-        <option value="911 991.2|Carrera 4S">911 (991.2) Carrera 4S</option>
-        <option value="718 982|Cayman GTS 4.0">718 Cayman GTS 4.0</option>
-        <option value="718 982|Boxster GTS 4.0">718 Boxster GTS 4.0</option>
+        <option value="911 992.1|Carrera" selected>2022–24 911 Carrera</option>
+        <option value="911 992.1|Carrera 4">2022–24 911 Carrera 4</option>
+        <option value="911 992.1|Carrera T">2023–24 911 Carrera T</option>
+        <option value="911 992.1|Carrera S">2022–24 911 Carrera S</option>
+        <option value="911 992.1|Carrera 4S">2022–24 911 Carrera 4S</option>
+        <option value="718 982|Cayman GTS 4.0">2022+ 718 Cayman GTS 4.0</option>
+        <option value="718 982|Boxster GTS 4.0">2022+ 718 Boxster GTS 4.0</option>
       </select>
     </div>
     <div class="pt-fig" data-draw="chart" data-source="sales"></div>
@@ -62,10 +57,10 @@
 
   <section class="pt-card" id="targets">
     <h2>Target prices by trim</h2>
-    <p class="pt-sub">Auction sales in the last 12 months, or 24 months where fewer than three sold. Excludes modified cars and unsold bids.</p>
+    <p class="pt-sub">2022-or-newer cars only. Each trim has an all-years row, then one row per model year. Auction sales in the last 12 months, or 24 months where fewer than three sold; excludes modified cars and unsold bids. A year with fewer than three sales is too thin to price on its own, so deals use the trim's all-years target instead.</p>
     <div class="pt-scroll">
       <table data-source="targets" data-row-key="key">
-        <thead><tr><th data-field="family">Model</th><th data-field="trim">Trim</th><th class="num" data-field="n">Sales</th><th class="num" data-field="p25">25th pct</th><th class="num" data-field="median">Median</th><th class="num" data-field="p75">75th pct</th><th data-field="window">Window</th><th data-field="last">Last sale</th></tr></thead>
+        <thead><tr><th data-field="family">Model</th><th data-field="trim">Trim</th><th data-field="year">Year</th><th class="num" data-field="n">Sales</th><th class="num" data-field="p25">25th pct</th><th class="num" data-field="median">Median</th><th class="num" data-field="p75">75th pct</th><th data-field="window">Window</th><th data-field="last">Last sale</th></tr></thead>
         <tbody data-draw="ttable"></tbody>
       </table>
     </div>
@@ -73,7 +68,7 @@
 
   <section class="pt-card" id="deals">
     <h2>Best current deals</h2>
-    <p class="pt-sub">For-sale cars confirmed available with no reported accident or flood history, ranked by price against their trim's target.</p>
+    <p class="pt-sub">2022-or-newer cars at $140K or less, confirmed available with no reported accident or flood history, ranked by price against the same model year's target. Hover a target to see which one was used.</p>
     <div class="pt-scroll">
       <table data-source="deals" data-row-key="id">
         <thead><tr><th data-field="car">Car</th><th data-field="ext_color">Color</th><th class="num" data-field="miles">Miles</th><th class="num" data-field="price">Price</th><th class="num" data-field="target">Target</th><th class="num" data-field="vs">vs target</th><th data-field="seller">Seller</th><th data-field="url">Listing</th></tr></thead>
@@ -92,43 +87,50 @@
   const showDate = d3.utcFormat('%b %-d, %Y');
   window.ptSel = window.ptSel || '911 992.1|Carrera';
   const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+  const inScope = (y, fam, trim) => y >= 2022 && (fam === '718 982' || (fam === '911 992.1' && !/GTS/.test(trim || '')));
 
   dash.calc('targets', {
     title: 'Target price by trim',
-    description: 'Median and middle half of auction sale prices per model and trim, last 12 months (24 if fewer than 3 sales). Modified cars and unsold bids excluded.',
+    description: 'Median and middle half of auction sale prices for 2022-or-newer cars, per trim (all years) and per model year, last 12 months (24 if fewer than 3 sales). Modified cars, unsold bids and 911 GTS excluded.',
     inputs: ['sales'],
     fn: (sales) => {
       const now = new Date();
       const ago = (m) => { const d = new Date(now); d.setUTCMonth(d.getUTCMonth() - m); return d; };
-      const sold = sales.filter((r) => r.outcome === 'sold' && !/modified/i.test(r.notes || '')).map((r) => ({...r, d: d3.utcParse('%Y-%m-%d')(r.date), p: +r.price}));
-      const groups = d3.group(sold, (r) => r.family + '|' + r.trim);
+      const sold = sales.filter((r) => r.outcome === 'sold' && !/modified/i.test(r.notes || '') && inScope(+r.model_year, r.family, r.trim)).map((r) => ({...r, d: d3.utcParse('%Y-%m-%d')(r.date), p: +r.price}));
       const out = [];
-      for (const [key, rows] of groups) {
+      const stat = (key, rows, year) => {
         let win = '12 months';
         let use = rows.filter((r) => r.d >= ago(12));
         if (use.length < 3) { use = rows.filter((r) => r.d >= ago(24)); win = '24 months'; }
-        if (!use.length) continue;
+        if (!use.length) return;
         const ps = use.map((r) => r.p).sort(d3.ascending);
-        out.push({key, family: rows[0].family, trim: rows[0].trim, n: ps.length, p25: Math.round(d3.quantileSorted(ps, 0.25)), median: Math.round(d3.median(ps)), p75: Math.round(d3.quantileSorted(ps, 0.75)), window: win, last: d3.max(use, (r) => r.date)});
+        out.push({key, family: rows[0].family, trim: rows[0].trim, year, n: ps.length, p25: Math.round(d3.quantileSorted(ps, 0.25)), median: Math.round(d3.median(ps)), p75: Math.round(d3.quantileSorted(ps, 0.75)), window: win, last: d3.max(use, (r) => r.date)});
+      };
+      for (const [key, rows] of d3.group(sold, (r) => r.family + '|' + r.trim)) {
+        const yrs = d3.extent(rows, (r) => +r.model_year);
+        stat(key, rows, yrs[0] === yrs[1] ? String(yrs[0]) : yrs[0] + '–' + String(yrs[1]).slice(2) + ' (all)');
+        for (const [y, yr] of d3.group(rows, (r) => r.model_year)) stat(key + '|' + y, yr, String(y));
       }
-      return out.sort((a, b) => d3.ascending(a.family, b.family) || d3.ascending(a.median, b.median));
+      return out.sort((a, b) => d3.ascending(a.family, b.family) || d3.ascending(a.trim, b.trim) || d3.ascending(a.key.split('|').length, b.key.split('|').length) || d3.ascending(a.year, b.year));
     }
   });
 
   dash.calc('deals', {
     title: 'Best current deals',
-    description: 'Listings confirmed available with no accidents reported on CARFAX, AutoCheck or Cars.com, priced against the matching trim target.',
+    description: '2022-or-newer listings confirmed available with no accidents reported on CARFAX, AutoCheck or Cars.com, priced against the same model year\'s target (or the trim\'s all-years target where that year has fewer than three sales).',
     inputs: ['listings', 'targets'],
     fn: (listings, targets) => {
-      const t = new Map(targets.map((r) => [r.key, r.median]));
-      const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+      const t = new Map(targets.map((r) => [r.key, r]));
       return listings
-        .filter((r) => r.status === 'available' && r.damage_history === 'clean')
+        .filter((r) => r.status === 'available' && r.damage_history === 'clean' && +r.price <= 140000 && inScope(+r.year, famOf(+r.year, r.trim), r.trim))
         .map((r) => {
           const key = famOf(+r.year, r.trim) + '|' + r.trim;
-          const target = t.get(key) ?? null;
+          const yt = t.get(key + '|' + r.year);
+          const tr = yt && yt.n >= 3 ? yt : t.get(key);
+          const target = tr ? tr.median : null;
+          const tbasis = tr ? (tr === yt ? r.year + ' ' + r.trim : r.trim + ' ' + tr.year) : '';
           const price = +r.price;
-          return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url};
+          return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, tbasis, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url};
         })
         .sort((a, b) => d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9));
     }
@@ -141,7 +143,7 @@
   }
 
   const tRow = () => { const t = dash.data('targets'); return t.status === 'ok' ? t.data.find((r) => r.key === window.ptSel) : null; };
-  const label = () => { const [f, tr] = window.ptSel.split('|'); return f.startsWith('718') ? '718 ' + tr : '911 (' + f.slice(4) + ') ' + tr; };
+  const label = () => { const [f, tr] = window.ptSel.split('|'); return (f.startsWith('718') ? '2022+ 718 ' : '2022–24 911 ') + tr; };
   const mark = (el, field) => { el.setAttribute('data-source', 'targets'); el.setAttribute('data-field', field); el.setAttribute('data-where', 'key=' + window.ptSel); };
   dash.onData(() => { const d = dash.data('deals'); for (const e of document.querySelectorAll('#dealsEmpty')) e.hidden = !(d.status === 'ok' && d.data.length === 0); });
   dash.draw('selname', (el) => { el.textContent = label(); });
@@ -160,8 +162,8 @@
     for (const r of t.data) {
       const tr = document.createElement('tr');
       tr.setAttribute('data-key', r.key);
-      const cells = [r.family, r.trim, String(r.n), fmt(r.p25), fmt(r.median), fmt(r.p75), r.window, showDate(parse(r.last))];
-      cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i >= 2 && i <= 5) td.className = 'num'; if (i === 4) td.style.fontWeight = '600'; tr.append(td); });
+      const cells = [r.family, r.trim, r.year, String(r.n), fmt(r.p25), fmt(r.median), fmt(r.p75), r.window, showDate(parse(r.last))];
+      cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i >= 3 && i <= 6) td.className = 'num'; if (i === 5) td.style.fontWeight = '600'; tr.append(td); });
       el.append(tr);
     }
   });
@@ -174,7 +176,7 @@
       const tr = document.createElement('tr');
       tr.setAttribute('data-key', r.id);
       const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
-      add(r.car); add(r.ext_color || '—'); add(r.miles != null ? d3.format(',')(r.miles) : '—', 'num'); add(fmt(r.price), 'num'); add(r.target ? fmt(r.target) : '—', 'num');
+      add(r.car); add(r.ext_color || '—'); add(r.miles != null ? d3.format(',')(r.miles) : '—', 'num'); add(fmt(r.price), 'num'); add(r.target ? fmt(r.target) : '—', 'num').title = r.tbasis ? 'Target: ' + r.tbasis : '';
       add(r.vs == null ? '—' : (r.vs > 0 ? '+' : '−') + fmt(Math.abs(r.vs)), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
       add(r.seller);
       const td = add('');
@@ -189,7 +191,7 @@
     if (s.status === 'error') { el.textContent = 'Sales data failed to load.'; return; }
     if (s.status !== 'ok') { el.textContent = '—'; return; }
     const [fam, trim] = window.ptSel.split('|');
-    const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d).sort((a, b) => a.d - b.d);
+    const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price && +r.model_year >= 2022).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d).sort((a, b) => a.d - b.d);
     if (!rows.length) { el.textContent = 'No sales recorded for this trim yet.'; return; }
     const W = el.clientWidth || 600, H = 380, m = {t: 16, r: 16, b: 32, l: 56};
     const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).nice().range([m.l, W - m.r]);

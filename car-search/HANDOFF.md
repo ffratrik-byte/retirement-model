@@ -11,9 +11,10 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
 - Budget: under $140K. Not buying immediately (waiting on a job outcome), so this is tracking and research.
 - Currently drive a 2019 Audi S5. Want Android Auto: only 2022+ 992.1 911s have it from the factory; CarPlay-only cars (991.2, 718) are OK as a fallback with a spare iPhone.
 - Candidate models:
-  - 911 992.1 (2020–2024): Carrera, Carrera 4, Carrera T, Carrera S, Carrera 4S (GTS for reference). Favorite so far: 2022+ base Carrera or Carrera 4.
-  - 911 991.2 (2017–2019): Carrera, Carrera T, Carrera S, Carrera 4S.
-  - 718 Cayman / Boxster GTS 4.0 (6-cyl only). NO 4-cylinder 718s. NO GT4 / Spyder.
+  - SCOPE (2026-12-08): model year 2022 or newer only. No GTS of any 911 kind, not even for reference.
+  - 911 992.1 (2022–2024): Carrera, Carrera 4, Carrera T, Carrera S, Carrera 4S. Favorite so far: base Carrera or Carrera 4.
+  - (991.2 dropped 2026-12-08: all pre-2022.)
+  - 718 Cayman / Boxster GTS 4.0, 2022+ (6-cyl only). NO 4-cylinder 718s. NO GT4 / Spyder.
 - Hard rule: no cars with any accident, flood, hail, fire, salvage/rebuilt/lemon title or frame/structural damage. A clean title alone isn't enough; I want "no accidents reported" on CARFAX/AutoCheck (CarGurus' history section is acceptable).
 - Nice to have: Sport Chrono (dash clock + wheel mode dial), Bose or better audio, front-axle lift.
 

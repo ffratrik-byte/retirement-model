@@ -13,7 +13,9 @@ A clean title alone is not `clean`.
 
 `sport_chrono` and `audio` (Bose, Burmester, or base) are filled from the dealer page or window sticker; blank means not yet checked.
 
-Recommendations and the dashboard's deals table show only rows that are `available` **and** `clean`. `unknown` rows stay in the file until their history is checked.
+Scope (Frank, 2026-12-08): model year 2022 or newer, no GTS (911 GTS excluded; 718 GTS 4.0 is the only 718). Targets are per trim and per model year; a year with fewer than three sales falls back to the trim's 2022+ target.
+
+Recommendations and the dashboard's deals table show only rows that are `available`, `clean`, 2022+, and $140K or less. `unknown` rows stay in the file until their history is checked.
 
 ## Price tracker
 
