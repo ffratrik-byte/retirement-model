@@ -91,7 +91,7 @@
   const parse = d3.utcParse('%Y-%m-%d');
   const showDate = d3.utcFormat('%b %-d, %Y');
   window.ptSel = window.ptSel || '911 992.1|Carrera';
-  const famOf = (y) => (y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+  const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
 
   dash.calc('targets', {
     title: 'Target price by trim',
@@ -117,15 +117,15 @@
 
   dash.calc('deals', {
     title: 'Best current deals',
-    description: 'Listings confirmed available with damage history not reported or suspected, priced against the matching trim target.',
+    description: 'Listings confirmed available with no accidents reported on CARFAX, AutoCheck or Cars.com, priced against the matching trim target.',
     inputs: ['listings', 'targets'],
     fn: (listings, targets) => {
       const t = new Map(targets.map((r) => [r.key, r.median]));
-      const famOf = (y) => (y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+      const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
       return listings
-        .filter((r) => r.status === 'available' && !['reported', 'suspected'].includes(r.damage_history))
+        .filter((r) => r.status === 'available' && r.damage_history === 'clean')
         .map((r) => {
-          const key = famOf(+r.year) + '|' + r.trim;
+          const key = famOf(+r.year, r.trim) + '|' + r.trim;
           const target = t.get(key) ?? null;
           const price = +r.price;
           return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url};

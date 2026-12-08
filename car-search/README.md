@@ -1,6 +1,6 @@
 # 911 search database
 
-`listings.csv` tracks every 992 911 listing found, including sold ones.
+`listings.csv` tracks every 992.1, 991.2 and 718 GTS 4.0 listing found, including sold ones.
 
 `status` values:
 - `available` – confirmed for sale on the listing page (see `last_checked`)
@@ -8,13 +8,15 @@
 - `sold` – listing gone or reported sold
 - `sold_comp` – completed sale (auction/private), kept as a price benchmark
 
-`damage_history`: `clean` (CARFAX/AutoCheck shows no accidents), `reported`, `suspected`, or `unknown`.
-Cars with `reported` or `suspected` damage are excluded from recommendations.
+`damage_history`: `clean` (CARFAX, AutoCheck, or the Cars.com/CarGurus history section shows no accidents and a clean title), `reported`, `suspected`, or `unknown`.
+A clean title alone is not `clean`.
 
-Only `available` (and, until checked, `unverified`) rows with `damage_history` not `reported`/`suspected` are shown when asking for options.
+`sport_chrono` and `audio` (Bose, Burmester, or base) are filled from the dealer page or window sticker; blank means not yet checked.
+
+Recommendations and the dashboard's deals table show only rows that are `available` **and** `clean`. `unknown` rows stay in the file until their history is checked.
 
 ## Price tracker
 
-- `sales.csv` – dated auction results (sold prices and unsold high bids) for 911 992.1, 991.2 and 718 GTS 4.0, one row per auction. Source URLs per row.
+- `sales.csv` – dated auction results (sold prices and unsold high bids) for 911 992.1, 991.2 and 718 GTS 4.0 since Jan 2023, one row per auction, deduplicated across venues. Bring a Trailer directly; Cars & Bids, PCARMARKET and others via classic.com (its free tier only reaches back 12 months, so older non-BaT results are sparse). Source URLs per row.
 - `dashboard/index.html` – page source for the Porsche Price Tracker dashboard (https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst). The dashboard reads `sales.csv` and `listings.csv` as uploaded files (datasets `sales` and `listings`).
 - A monthly routine appends new sales, rechecks listings, re-uploads both files and reports the best clean deals.
