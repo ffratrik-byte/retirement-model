@@ -42,13 +42,13 @@
     <div class="pt-bar">
       <label for="trimSel">Model and trim</label>
       <select class="dash-select" id="trimSel" aria-label="Model and trim">
+        <option value="718 982|Boxster GTS 4.0">2022+ 718 Boxster GTS 4.0</option>
+        <option value="718 982|Cayman GTS 4.0">2022+ 718 Cayman GTS 4.0</option>
         <option value="911 992.1|Carrera" selected>2022–24 911 Carrera</option>
         <option value="911 992.1|Carrera 4">2022–24 911 Carrera 4</option>
         <option value="911 992.1|Carrera T">2023–24 911 Carrera T</option>
         <option value="911 992.1|Carrera S">2022–24 911 Carrera S</option>
         <option value="911 992.1|Carrera 4S">2022–24 911 Carrera 4S</option>
-        <option value="718 982|Cayman GTS 4.0">2022+ 718 Cayman GTS 4.0</option>
-        <option value="718 982|Boxster GTS 4.0">2022+ 718 Boxster GTS 4.0</option>
       </select>
     </div>
     <div class="pt-fig" data-draw="chart" data-source="sales"></div>
@@ -87,6 +87,7 @@
   const showDate = d3.utcFormat('%b %-d, %Y');
   window.ptSel = window.ptSel || '911 992.1|Carrera';
   const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+  const TRIM_ORDER = ['Boxster GTS 4.0', 'Cayman GTS 4.0', 'Carrera', 'Carrera 4', 'Carrera T', 'Carrera S', 'Carrera 4S'];
   const inScope = (y, fam, trim) => y >= 2022 && (fam === '718 982' || (fam === '911 992.1' && !/GTS/.test(trim || '')));
 
   dash.calc('targets', {
@@ -111,7 +112,8 @@
         stat(key, rows, yrs[0] === yrs[1] ? String(yrs[0]) : yrs[0] + '–' + String(yrs[1]).slice(2) + ' (all)');
         for (const [y, yr] of d3.group(rows, (r) => r.model_year)) stat(key + '|' + y, yr, String(y));
       }
-      return out.sort((a, b) => d3.ascending(a.family, b.family) || d3.ascending(a.trim, b.trim) || d3.ascending(a.key.split('|').length, b.key.split('|').length) || d3.ascending(a.year, b.year));
+      const rank = (t) => { const i = TRIM_ORDER.indexOf(t); return i < 0 ? 99 : i; };
+      return out.sort((a, b) => d3.ascending(rank(a.trim), rank(b.trim)) || d3.ascending(a.key.split('|').length, b.key.split('|').length) || d3.ascending(a.year, b.year));
     }
   });
 
