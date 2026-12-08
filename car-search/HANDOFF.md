@@ -13,6 +13,7 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
 - Candidate models:
   - SCOPE (2026-12-08): model year 2022 or newer only. No GTS of any 911 kind, not even for reference.
   - 911 992.1 (2022–2024): Carrera, Carrera 4, Carrera T, Carrera S, Carrera 4S. Favorite so far: base Carrera or Carrera 4.
+  - 911 992.2 (2025+): same trims, added 2026-12-08. BaT's 992 trim keyword pages cover both generations; classic.com has /m/porsche/911/992/9922/<trim>/.
   - (991.2 dropped 2026-12-08: all pre-2022.)
   - 718 Cayman / Boxster GTS 4.0, 2022+ (6-cyl only). NO 4-cylinder 718s. NO GT4 / Spyder.
 - Hard rule: no cars with any accident, flood, hail, fire, salvage/rebuilt/lemon title or frame/structural damage. A clean title alone isn't enough; I want "no accidents reported" on CARFAX/AutoCheck (CarGurus' history section is acceptable).
