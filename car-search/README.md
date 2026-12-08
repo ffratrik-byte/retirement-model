@@ -8,7 +8,7 @@
 - `sold` – listing gone or reported sold
 - `sold_comp` – completed sale (auction/private), kept as a price benchmark
 
-`damage_history`: `clean` (CARFAX/AutoCheck shows no accidents), `reported`, or `unknown`.
-Cars with `reported` damage are excluded from recommendations.
+`damage_history`: `clean` (CARFAX/AutoCheck shows no accidents), `reported`, `suspected`, or `unknown`.
+Cars with `reported` or `suspected` damage are excluded from recommendations.
 
-Only `available` (and, until checked, `unverified`) rows with `damage_history` != `reported` are shown when asking for options.
+Only `available` (and, until checked, `unverified`) rows with `damage_history` not `reported`/`suspected` are shown when asking for options.
