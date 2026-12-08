@@ -1,0 +1,47 @@
+# Porsche search: handoff prompt for a desktop session (Claude in Chrome / Remote Control)
+
+Paste everything below the line into a new Claude Code session started from the Claude desktop app, with Claude in Chrome enabled (so it can browse in my own Chrome as me).
+
+---
+
+I'm shopping for a used Porsche and you're picking up work from an earlier cloud session that couldn't reach most car sites (they block automated access). You can now use my Chrome via Claude in Chrome. Use it to browse normally, as I would. Don't try to defeat bot checks or CAPTCHAs; if a site blocks you or asks for a CAPTCHA, stop and tell me so I can solve it in the browser tab myself.
+
+## About me and the search
+- I live near ZIP 21904 (Port Deposit, MD). Willing to buy up to ~200+ miles away or have a car shipped.
+- Budget: under $140K. Not buying immediately (waiting on a job outcome), so this is tracking and research.
+- Currently drive a 2019 Audi S5. Want Android Auto: only 2022+ 992.1 911s have it from the factory; CarPlay-only cars (991.2, 718) are OK as a fallback with a spare iPhone.
+- Candidate models:
+  - 911 992.1 (2020–2024): Carrera, Carrera 4, Carrera T, Carrera S, Carrera 4S (GTS for reference). Favorite so far: 2022+ base Carrera or Carrera 4.
+  - 911 991.2 (2017–2019): Carrera, Carrera T, Carrera S, Carrera 4S.
+  - 718 Cayman / Boxster GTS 4.0 (6-cyl only). NO 4-cylinder 718s. NO GT4 / Spyder.
+- Hard rule: no cars with any accident, flood, hail, fire, salvage/rebuilt/lemon title or frame/structural damage. A clean title alone isn't enough; I want "no accidents reported" on CARFAX/AutoCheck (CarGurus' history section is acceptable).
+- Nice to have: Sport Chrono (dash clock + wheel mode dial), Bose or better audio, front-axle lift.
+
+## How I want answers
+- Concise. Tables with ONE row per car. Always include a clickable link for every car, price and claim.
+- Sort by most recommended based on value.
+- When I ask for options, show only cars confirmed still available. Keep sold ones in the database but hide them.
+
+## Where everything lives
+- GitHub repo: ffratrik-byte/retirement-model, branch `ccr-cf6f84a6-fsdz0l`, folder `car-search/`:
+  - `listings.csv` – every for-sale listing seen (status: available / unverified / sold / sold_comp; damage_history: clean / reported / suspected / unknown). See README.md for the rules.
+  - `sales.csv` – dated auction results (sold price or unsold high bid) per model/trim with source URL.
+  - `dashboard/index.html` – source of the dashboard page.
+  - `README.md` – column/status definitions.
+- Dashboard (Claude artifact, "Data" type): https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst — "Porsche Price Tracker". Price-over-time chart per trim (dots + 6-month median), target-price table (12-month median and 25th–75th pct), and best-deals table. It reads the two CSVs as uploaded files via store docs `datasets/sales` and `datasets/listings` (update with the ArtifactData tool: upload new CSV with Artifact `asset: true`, then `update` the dataset doc's `source.url` and `updated` {at, by}, pinned with `if_version`).
+- Monthly routine already exists: trigger `trig_017qtWttsN84wCVQCszoyyJr` ("Porsche price tracker monthly", 1st of each month 8:48am ET, fresh cloud session) that appends new sales, rechecks listings, re-uploads both files and reports best deals. Don't create a duplicate.
+
+## What I want you to do now (with browser access)
+1. Build a much bigger, more realistic sales history in `sales.csv` (same columns), going back to at least Jan 2023, from:
+   - classic.com market pages for each trim (e.g. https://www.classic.com/m/porsche/911/992/9921/carrera/coupe/ , /carrera-4/, /carrera-t/, /carrera-s/, /carrera-4s/, /carrera-gts/; 991.2 under /m/porsche/911/991/9912/...; 718 GTS 4.0 under /m/porsche/718/cayman/gts-40/ and /m/porsche/718/boxster/...).
+   - Bring a Trailer completed auctions (bringatrailer.com, search each model, "Sold" results), Cars & Bids past auctions, PCARMARKET results.
+   - Record: date, model year, transmission, miles, price, outcome (sold / not sold), venue, location, URL, notes (Modified, Aerokit, etc.). Real values only, never estimates. Deduplicate (same car often appears on several sites).
+2. Recheck every `available`/`unverified` row in `listings.csv` in the browser; mark sold ones; fill in color, miles, VIN, Sport Chrono and audio where shown; check CARFAX/AutoCheck/CarGurus history and set damage_history.
+3. Find new for-sale cars under $140K for the trims above (Porsche Finder https://finder.porsche.com/us/en-US , dealer sites, CarGurus, Cars.com, Autotrader, classic.com, PCA Mart). Add them to listings.csv.
+4. Commit and push both CSVs to `ccr-cf6f84a6-fsdz0l`, upload them to the dashboard and update the dataset docs; then read `data/users/me/check` in the artifact db to confirm the page passes.
+5. Reply with: (a) best current deals (available + no accidents), one row per car, sorted by price vs the trim's target, with Car, Color, Miles, Price, Target, vs target, Sport Chrono, Seller, Link; (b) updated target-price table per trim.
+
+## Context from the earlier session (don't redo)
+- Current confirmed-available car: 2022 911 Carrera (RWD, PDK), Black/Black, 7,956 mi, $116,995, RP Exotics St. Louis, VIN WP0AA2A94NS205701, clean title and no accidents per CarGurus, appears to lack Sport Chrono, audio unknown: https://rpexotics.com/inventory/2022-porsche-911-rpp-3876
+- Many earlier dealer listings turned out sold; the sold ones are marked in listings.csv.
+- Earlier targets (small samples): 992.1 Carrera ~$114K, Carrera 4 ~$122K, Carrera T ~$126K, Carrera 4S ~$128K, Carrera S ~$143K; 991.2 Carrera ~$99K, Carrera S ~$105K, Carrera T ~$121K; 718 Cayman GTS 4.0 ~$101K, Boxster GTS 4.0 ~$111K. Auction prices run ~$10–20K under dealer asks.
