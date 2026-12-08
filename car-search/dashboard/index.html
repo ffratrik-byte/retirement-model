@@ -1,0 +1,223 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pt{display:grid;gap:var(--cds-gap-lg)}
+.pt-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
+.pt-lede{font-size:17px;max-width:62ch;margin:0;color:var(--color-fg)}
+.pt-lede b{font-weight:600;white-space:nowrap}
+.pt-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.pt-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.pt-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 12px}
+.pt-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.pt-bar label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pt-fig{position:relative;min-height:380px}
+.pt-fig svg{display:block;width:100%}
+.pt-fig .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.pt-fig .domain{stroke:var(--cds-chart-axis)}
+.pt-fig .tick line{stroke:var(--cds-chart-grid)}
+.pt-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.4;max-width:240px;z-index:2}
+.pt-tip span{color:var(--cds-text-secondary)}
+.pt-key{display:flex;flex-wrap:wrap;gap:16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px}
+.pt-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pt-key i.line{width:18px;height:2px;border-radius:0;vertical-align:3px}
+.pt-scroll{overflow-x:auto}
+.pt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.pt th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pt td{padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pt td.num,.pt th.num{text-align:right}
+.pt .good{color:var(--color-ok)}
+.pt .bad{color:var(--color-bad)}
+.pt-empty{color:var(--color-fg-muted);font-size:14px;margin:8px 0 0}
+</style>
+
+<div class="pt">
+  <header class="pt-head" id="top">
+    <h1>Porsche Price Tracker</h1>
+    <p class="pt-lede">Realistic target for a <b data-draw="selname">—</b>: <b data-draw="target">—</b>, the median of <b data-draw="tcount">—</b> auction sales in the last <span data-draw="twin">—</span>. The middle half sold between <b data-draw="tlow">—</b> and <b data-draw="thigh">—</b>.</p>
+  </header>
+
+  <section class="pt-card" id="history">
+    <h2>Sale prices over time</h2>
+    <p class="pt-sub">Each dot is one auction result; the line is the median of the trailing six months. Hollow dots were high bids that didn't meet reserve.</p>
+    <div class="pt-bar">
+      <label for="trimSel">Model and trim</label>
+      <select class="dash-select" id="trimSel" aria-label="Model and trim">
+        <option value="911 992.1|Carrera" selected>911 (992.1) Carrera</option>
+        <option value="911 992.1|Carrera 4">911 (992.1) Carrera 4</option>
+        <option value="911 992.1|Carrera T">911 (992.1) Carrera T</option>
+        <option value="911 992.1|Carrera S">911 (992.1) Carrera S</option>
+        <option value="911 992.1|Carrera 4S">911 (992.1) Carrera 4S</option>
+        <option value="911 992.1|Carrera GTS">911 (992.1) Carrera GTS</option>
+        <option value="911 991.2|Carrera">911 (991.2) Carrera</option>
+        <option value="911 991.2|Carrera T">911 (991.2) Carrera T</option>
+        <option value="911 991.2|Carrera S">911 (991.2) Carrera S</option>
+        <option value="911 991.2|Carrera 4S">911 (991.2) Carrera 4S</option>
+        <option value="718 982|Cayman GTS 4.0">718 Cayman GTS 4.0</option>
+        <option value="718 982|Boxster GTS 4.0">718 Boxster GTS 4.0</option>
+      </select>
+    </div>
+    <div class="pt-fig" data-draw="chart" data-source="sales"></div>
+    <div class="pt-key"><span><i data-draw="kdot"></i>Sold</span><span><i data-draw="kopen"></i>Not sold (high bid)</span><span><i class="line" data-draw="kline"></i>6-month median</span></div>
+  </section>
+
+  <section class="pt-card" id="targets">
+    <h2>Target prices by trim</h2>
+    <p class="pt-sub">Auction sales in the last 12 months, or 24 months where fewer than three sold. Excludes modified cars and unsold bids.</p>
+    <div class="pt-scroll">
+      <table data-source="targets" data-row-key="key">
+        <thead><tr><th data-field="family">Model</th><th data-field="trim">Trim</th><th class="num" data-field="n">Sales</th><th class="num" data-field="p25">25th pct</th><th class="num" data-field="median">Median</th><th class="num" data-field="p75">75th pct</th><th data-field="window">Window</th><th data-field="last">Last sale</th></tr></thead>
+        <tbody data-draw="ttable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pt-card" id="deals">
+    <h2>Best current deals</h2>
+    <p class="pt-sub">For-sale cars confirmed available with no reported accident or flood history, ranked by price against their trim's target.</p>
+    <div class="pt-scroll">
+      <table data-source="deals" data-row-key="id">
+        <thead><tr><th data-field="car">Car</th><th data-field="ext_color">Color</th><th class="num" data-field="miles">Miles</th><th class="num" data-field="price">Price</th><th class="num" data-field="target">Target</th><th class="num" data-field="vs">vs target</th><th data-field="seller">Seller</th><th data-field="url">Listing</th></tr></thead>
+        <tbody data-draw="dtable"></tbody>
+      </table>
+    </div>
+    <p class="pt-empty" id="dealsEmpty" hidden>No confirmed-available clean cars right now.</p>
+  </section>
+</div>
+
+<script>
+{
+  const fmt = d3.format('$,.0f');
+  const short = (v) => '$' + Math.round(v / 1000) + 'K';
+  const parse = d3.utcParse('%Y-%m-%d');
+  const showDate = d3.utcFormat('%b %-d, %Y');
+  window.ptSel = window.ptSel || '911 992.1|Carrera';
+  const famOf = (y) => (y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+
+  dash.calc('targets', {
+    title: 'Target price by trim',
+    description: 'Median and middle half of auction sale prices per model and trim, last 12 months (24 if fewer than 3 sales). Modified cars and unsold bids excluded.',
+    inputs: ['sales'],
+    fn: (sales) => {
+      const now = new Date();
+      const ago = (m) => { const d = new Date(now); d.setUTCMonth(d.getUTCMonth() - m); return d; };
+      const sold = sales.filter((r) => r.outcome === 'sold' && !/modified/i.test(r.notes || '')).map((r) => ({...r, d: d3.utcParse('%Y-%m-%d')(r.date), p: +r.price}));
+      const groups = d3.group(sold, (r) => r.family + '|' + r.trim);
+      const out = [];
+      for (const [key, rows] of groups) {
+        let win = '12 months';
+        let use = rows.filter((r) => r.d >= ago(12));
+        if (use.length < 3) { use = rows.filter((r) => r.d >= ago(24)); win = '24 months'; }
+        if (!use.length) continue;
+        const ps = use.map((r) => r.p).sort(d3.ascending);
+        out.push({key, family: rows[0].family, trim: rows[0].trim, n: ps.length, p25: Math.round(d3.quantileSorted(ps, 0.25)), median: Math.round(d3.median(ps)), p75: Math.round(d3.quantileSorted(ps, 0.75)), window: win, last: d3.max(use, (r) => r.date)});
+      }
+      return out.sort((a, b) => d3.ascending(a.family, b.family) || d3.ascending(a.median, b.median));
+    }
+  });
+
+  dash.calc('deals', {
+    title: 'Best current deals',
+    description: 'Listings confirmed available with damage history not reported or suspected, priced against the matching trim target.',
+    inputs: ['listings', 'targets'],
+    fn: (listings, targets) => {
+      const t = new Map(targets.map((r) => [r.key, r.median]));
+      const famOf = (y) => (y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
+      return listings
+        .filter((r) => r.status === 'available' && !['reported', 'suspected'].includes(r.damage_history))
+        .map((r) => {
+          const key = famOf(+r.year) + '|' + r.trim;
+          const target = t.get(key) ?? null;
+          const price = +r.price;
+          return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url};
+        })
+        .sort((a, b) => d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9));
+    }
+  });
+
+  const sel = document.querySelectorAll('#trimSel');
+  for (const s of sel) {
+    s.value = window.ptSel;
+    s.addEventListener('change', () => { window.ptSel = s.value; for (const n of ['chart', 'selname', 'target', 'tcount', 'twin', 'tlow', 'thigh']) dash.draw(n); });
+  }
+
+  const tRow = () => { const t = dash.data('targets'); return t.status === 'ok' ? t.data.find((r) => r.key === window.ptSel) : null; };
+  const label = () => { const [f, tr] = window.ptSel.split('|'); return f.startsWith('718') ? '718 ' + tr : '911 (' + f.slice(4) + ') ' + tr; };
+  const mark = (el, field) => { el.setAttribute('data-source', 'targets'); el.setAttribute('data-field', field); el.setAttribute('data-where', 'key=' + window.ptSel); };
+  dash.onData(() => { const d = dash.data('deals'); for (const e of document.querySelectorAll('#dealsEmpty')) e.hidden = !(d.status === 'ok' && d.data.length === 0); });
+  dash.draw('selname', (el) => { el.textContent = label(); });
+  for (const [name, field, f] of [['target', 'median', fmt], ['tlow', 'p25', fmt], ['thigh', 'p75', fmt], ['tcount', 'n', String]]) {
+    dash.draw(name, (el) => { const r = tRow(); mark(el, field); el.textContent = r ? f(r[field]) : '—'; });
+  }
+  dash.draw('twin', (el) => { const r = tRow(); el.textContent = r ? r.window : '12 months'; });
+  dash.draw('kdot', (el) => { el.style.background = dash.colors[0]; });
+  dash.draw('kopen', (el) => { el.style.border = '1.5px solid ' + dash.colors[0]; });
+  dash.draw('kline', (el) => { el.style.background = 'var(--color-fg)'; });
+
+  dash.draw('ttable', (el) => {
+    const t = dash.data('targets');
+    el.replaceChildren();
+    if (t.status !== 'ok') return;
+    for (const r of t.data) {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      const cells = [r.family, r.trim, String(r.n), fmt(r.p25), fmt(r.median), fmt(r.p75), r.window, showDate(parse(r.last))];
+      cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i >= 2 && i <= 5) td.className = 'num'; if (i === 4) td.style.fontWeight = '600'; tr.append(td); });
+      el.append(tr);
+    }
+  });
+
+  dash.draw('dtable', (el) => {
+    const d = dash.data('deals');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.id);
+      const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
+      add(r.car); add(r.ext_color || '—'); add(r.miles != null ? d3.format(',')(r.miles) : '—', 'num'); add(fmt(r.price), 'num'); add(r.target ? fmt(r.target) : '—', 'num');
+      add(r.vs == null ? '—' : (r.vs > 0 ? '+' : '−') + fmt(Math.abs(r.vs)), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
+      add(r.seller);
+      const td = add('');
+      if (/^https?:\/\//.test(r.url || '')) { const a = document.createElement('a'); a.href = r.url; a.textContent = 'View'; a.target = '_blank'; a.rel = 'noopener'; td.append(a); }
+      el.append(tr);
+    }
+  });
+
+  dash.draw('chart', (el) => {
+    const s = dash.data('sales');
+    el.replaceChildren();
+    if (s.status === 'error') { el.textContent = 'Sales data failed to load.'; return; }
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const [fam, trim] = window.ptSel.split('|');
+    const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d).sort((a, b) => a.d - b.d);
+    if (!rows.length) { el.textContent = 'No sales recorded for this trim yet.'; return; }
+    const W = el.clientWidth || 600, H = 380, m = {t: 16, r: 16, b: 32, l: 56};
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).nice().range([m.l, W - m.r]);
+    if (x.domain()[0].getTime() === x.domain()[1].getTime()) x.domain([d3.utcMonth.offset(rows[0].d, -3), d3.utcMonth.offset(rows[0].d, 3)]);
+    const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.p)).nice().range([H - m.b, m.t]);
+    const [y0, y1] = y.domain(); if (y0 === y1) y.domain([y0 - 10000, y1 + 10000]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Auction sale prices for ${label()} over time`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 7).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(short).tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
+    const sold = rows.filter((r) => r.outcome === 'sold' && !/modified/i.test(r.notes || ''));
+    const med = sold.map((r) => { const from = d3.utcMonth.offset(r.d, -6); return {d: r.d, v: d3.median(sold.filter((q) => q.d > from && q.d <= r.d), (q) => q.p)}; });
+    const tr = tRow();
+    if (tr) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tr.median)).attr('y2', y(tr.median)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    if (med.length > 1) svg.append('path').datum(med).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
+    const tip = d3.select(el).append('div').attr('class', 'pt-tip').style('display', 'none');
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.p)).attr('r', 6)
+      .style('fill', (r) => (r.outcome === 'sold' ? dash.colors[0] : 'var(--color-panel)'))
+      .style('stroke', dash.colors[0]).attr('stroke-width', 1.5)
+      .on('pointerenter', (ev, r) => {
+        tip.style('display', null).html('');
+        tip.append('div').append('b').text(fmt(r.p) + (r.outcome === 'sold' ? '' : ' high bid'));
+        tip.append('div').text(r.model_year + ' ' + r.trim + (r.trans ? ' · ' + r.trans : '') + (r.miles ? ' · ' + d3.format(',')(+r.miles) + ' mi' : ''));
+        tip.append('span').text(showDate(r.d) + (r.venue ? ' · ' + r.venue : '') + (r.location ? ' · ' + r.location : ''));
+        const bx = el.getBoundingClientRect(), cx = ev.clientX - bx.left, cy = ev.clientY - bx.top;
+        tip.style('left', Math.min(cx + 12, W - 250) + 'px').style('top', Math.max(cy - 70, 0) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+}
+</script>
