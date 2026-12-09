@@ -41,10 +41,10 @@
 
   <section class="pt-card" id="plan2030">
     <h2>The 2030 car</h2>
-    <p class="pt-sub">The retirement plan budgets $125,000 (today's dollars) for a used 992.2 911, about 3–5 years old, bought July 2030. Unmodified coupe auction sales only; last 12 months, or 24 where fewer than three sold. Click a sale to open it.</p>
+    <p class="pt-sub">The retirement plan budgets $125,000 (today's dollars) for a used 992.2 911, about 3–5 years old, bought July 2030. Today's 992.2 cars are only 0–2 years old, so their prices overstate a 2030 purchase. "At 4 yr old" scales today's median by how much the 992.1 lost between age 2 and age 4 (Carrera rate for Carrera and T, S rate for S): an estimate, and a conservative one, since today's 992.2s are younger than 2. Unmodified coupe auction sales only; last 12 months, or 24 where fewer than three sold. Click a sale to open it.</p>
     <div class="pt-scroll">
       <table data-source="plan2030" data-row-key="key">
-        <thead><tr><th data-field="label">992.2 today</th><th class="num" data-field="median">Median</th><th class="num" data-field="n">Sales</th><th class="num" data-field="vs">vs $125K plan</th></tr></thead>
+        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Today, 0–2 yr old</th><th class="num" data-field="n">Sales</th><th class="num" data-field="est">At 4 yr old (est.)</th><th class="num" data-field="vs">vs $125K plan</th></tr></thead>
         <tbody data-draw="p30table"></tbody>
       </table>
     </div>
@@ -183,10 +183,17 @@
     title: 'The 2030 car vs the plan',
     description: 'Median unmodified coupe auction price of the 992.2 Carrera and Carrera S against the retirement plan\'s $125,000.',
     inputs: ['sales'],
-    fn: (sales) => ['Carrera', 'Carrera T', 'Carrera S'].map((trim) => {
-      const c = coupe(sales, '911 992.2', trim);
-      return {key: trim, label: '992.2 ' + trim, median: c.median, n: c.n, win: c.win, vs: c.median == null ? null : c.median - PLAN, sales: c.use.map((r) => ({year: r.model_year, trim, p: r.p, date: r.date, venue: r.venue, url: r.url}))};
-    })
+    fn: (sales) => {
+      const yNow = new Date().getUTCFullYear();
+      const ratio = (trim) => { const a2 = coupe(sales, '911 992.1', trim, yNow - 2).median, a4 = coupe(sales, '911 992.1', trim, yNow - 4).median; return a2 && a4 ? a4 / a2 : null; };
+      const rC = ratio('Carrera'), rS = ratio('Carrera S');
+      return ['Carrera', 'Carrera T', 'Carrera S'].map((trim) => {
+        const c = coupe(sales, '911 992.2', trim);
+        const r = trim === 'Carrera S' ? rS : rC;
+        const est = c.median != null && r ? Math.round(c.median * r / 500) * 500 : null;
+        return {key: trim, label: '992.2 ' + trim, median: c.median, n: c.n, win: c.win, est, vs: est == null ? null : est - PLAN, sales: c.use.map((q) => ({year: q.model_year, trim, p: q.p, date: q.date, venue: q.venue, url: q.url}))};
+      });
+    }
   });
 
   dash.calc('dep2030', {
@@ -282,7 +289,8 @@
       add(r.label);
       add(r.median == null ? '—' : fmt(r.median), 'num').style.fontWeight = '600';
       add(r.n + (r.n < 3 ? ' (thin)' : '') + ', ' + r.win + ' mo', 'num');
-      add(signed(r.vs), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
+      add(r.est == null ? '—' : '≈ ' + fmt(r.est), 'num').style.fontWeight = '600';
+      add(signed(r.vs),'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
       el.append(tr);
     }
   });
