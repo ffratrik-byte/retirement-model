@@ -78,6 +78,7 @@ date,date_approx,family,trim,model_year,trans,miles,price,outcome,venue,location
 2026-10-16,no,718 982,Cayman GTS 4.0,2025,Manual,6000,113000,sold,Cars & Bids,"Smyrna, Georgia",https://www.classic.com/veh/2025-porsche-718-cayman-gts-40-wp0ad2a81sk265249-4Z7zmqn/,
 2026-10-23,no,718 982,Cayman GTS 4.0,2021,PDK,,74000,sold,Bring a Trailer,"Baton Rouge, LA",https://bringatrailer.com/listing/2021-porsche-718-cayman-gts-4-0-18/,
 2026-11-06,no,718 982,Cayman GTS 4.0,2025,PDK,3000,102000,not sold,Cars & Bids,"Chandler, Arizona",https://www.classic.com/veh/2025-porsche-718-cayman-gts-40-wp0ad2a86sk265022-pP9wRj4/,High bid
+2026-12-10,no,718 982,Cayman GTS 4.0,2022,Manual,33000,96000,sold,Bring a Trailer,"Novato, California",https://www.classic.com/veh/2022-porsche-718-cayman-gts-40-6-speed-wp0ad2a85ns-4Z9jrJp/,
 2023-03-26,no,911 991.2,Carrera,2017,Manual,15000,87000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2017-porsche-911-carrera-cabriolet-5/,Cabriolet
 2023-07-23,no,911 991.2,Carrera,2017,PDK,16000,80000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2017-porsche-911-carrera-cabriolet-6/,Cabriolet
 2023-09-10,no,911 991.2,Carrera,2018,PDK,,78000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2018-porsche-911-carrera-coupe-7/,
@@ -304,6 +305,7 @@ date,date_approx,family,trim,model_year,trans,miles,price,outcome,venue,location
 2026-11-09,no,911 992.1,Carrera,2021,PDK,,111000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2021-porsche-911-carrera-cabriolet-11/,Cabriolet
 2026-11-12,no,911 992.1,Carrera,2022,PDK,9000,108555,sold,Cars & Bids,"Miami, Florida",https://www.classic.com/veh/2022-porsche-911-carrera-wp0ca2a99ns236533-4y1DDa4/,
 2026-12-01,no,911 992.1,Carrera,2022,PDK,3000,122850,sold,SOMO | Sotheby's Motorsport,"Glendale, California",https://www.classic.com/veh/2022-porsche-911-carrera-wp0aa2a97ns205174-p0ePNx4/,
+2026-12-15,no,911 992.1,Carrera,2022,PDK,27000,97000,not sold,Cars & Bids,"Miami-Dade County, Florida",https://www.classic.com/veh/2022-porsche-911-carrera-wp0ca2a92ns236518-nBb5BJn/,Cabriolet; High bid
 2023-02-10,no,911 992.1,Carrera 4,2020,PDK,,116115,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2020-porsche-911-carrera-4-coupe-3/,High bid
 2024-09-26,no,911 992.1,Carrera 4,2020,PDK,,112000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2020-porsche-911-carrera-4-cabriolet-3/,Cabriolet
 2025-11-23,no,911 992.1,Carrera 4,2022,,,116000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2022-porsche-911-carrera-4-coupe-5/,High bid
@@ -560,6 +562,8 @@ date,date_approx,family,trim,model_year,trans,miles,price,outcome,venue,location
 2026-11-16,no,911 992.1,Carrera S,2020,,,132000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2020-porsche-911-carrera-s-coupe-50/,
 2026-11-23,no,911 992.1,Carrera S,2020,,9000,107000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2020-porsche-911-carrera-s-coupe-51/,High bid
 2026-12-02,no,911 992.1,Carrera S,2020,,21000,104101,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2020-porsche-911-carrera-s-coupe-49/,High bid
+2026-12-08,no,911 992.1,Carrera S,2023,Manual,7000,86000,not sold,PCARMARKET,"Philadelphia, Pennsylvania",https://www.classic.com/veh/2023-porsche-911-carrera-s-wp0ab2a97ps220788-WLjgBO4/,High bid; true mileage unknown (TMU)
+2026-12-10,no,911 992.1,Carrera S,2022,PDK,10000,100000,not sold,PCARMARKET,"Town 'n' Country, Florida",https://www.classic.com/veh/2022-porsche-911-carrera-s-wp0ab2a96ns220276-nQxP2A4/,High bid
 2023-08-24,no,911 992.1,Carrera T,2023,Manual,,122000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2023-porsche-911-carrera-t-2/,High bid
 2024-08-20,no,911 992.1,Carrera T,2023,Manual,,125000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2023-porsche-911-carrera-t-coupe-4/,
 2024-10-11,no,911 992.1,Carrera T,2023,Manual,915,117992,sold,Bring a Trailer,,https://bringatrailer.com/listing/2023-porsche-911-carrera-t-coupe-5/,
@@ -603,6 +607,8 @@ date,date_approx,family,trim,model_year,trans,miles,price,outcome,venue,location
 2026-11-12,no,911 992.1,Carrera T,2024,Manual,,125992,sold,Bring a Trailer,"Milford, NJ",https://bringatrailer.com/listing/2024-porsche-911-carrera-t-coupe-32/,
 2026-11-18,no,911 992.1,Carrera T,2024,Manual,16000,126000,sold,SOMO | Sotheby's Motorsport,"Williamsburg, Virginia",https://www.classic.com/veh/2024-porsche-911-carrera-t-wp0aa2a9xrs207250-4ymqZX4/,
 2026-11-25,no,911 992.1,Carrera T,2023,PDK,15000,120000,not sold,Cars & Bids,"Bloomfield Hills, Michigan",https://www.classic.com/veh/2023-porsche-911-carrera-t-wp0aa2a94ps205927-4VD7jGW/,High bid
+2026-12-14,no,911 992.1,Carrera T,2024,PDK,4000,115000,not sold,Bring a Trailer,"Fairfax County, Virginia",https://www.classic.com/veh/2024-porsche-911-carrera-t-wp0aa2a99rs208342-nQ95zAn/,High bid
+2026-12-17,no,911 992.1,Carrera T,2024,Manual,11000,126000,sold,PCARMARKET,"Delray Beach, Florida",https://www.classic.com/veh/2024-porsche-992-carrera-t-wp0aa2a98rs210213-4r6odN4/,
 2025-07-03,no,911 992.2,Carrera,2025,,,151000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2025-porsche-911-carrera-coupe-3/,
 2025-08-29,no,911 992.2,Carrera,2025,,,141000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2025-porsche-911-carrera-cabriolet-7/,Cabriolet; High bid
 2025-10-17,no,911 992.2,Carrera,2025,,,143000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2025-porsche-911-carrera-cabriolet-8/,Cabriolet; High bid
@@ -620,8 +626,10 @@ date,date_approx,family,trim,model_year,trans,miles,price,outcome,venue,location
 2026-11-11,no,911 992.2,Carrera,2026,PDK,3000,138138,not sold,Cars & Bids,,https://www.classic.com/veh/2026-porsche-911-carrera-wp0ca2a9xts233329-p0ROD0n/,Cabriolet; High bid
 2026-11-18,no,911 992.2,Carrera,2026,,,161777,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2026-porsche-911-carrera-7/,Cabriolet; High bid
 2026-11-18,no,911 992.2,Carrera,2025,PDK,12000,134000,sold,Cars & Bids,,https://www.classic.com/veh/2025-porsche-911-carrera-wp0aa2a94ss207847-pezaVb4/,
+2026-11-27,no,911 992.2,Carrera,2025,PDK,4000,135000,sold,PCARMARKET,"Delray Beach, Florida",https://www.classic.com/veh/2025-porsche-911-carrera-wp0ca2a99ss236141-WqOqOb4/,Cabriolet
 2026-09-30,no,911 992.2,Carrera 4S,2026,,,187000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2026-porsche-911-carrera-4s-cabriolet/,Cabriolet; High bid
 2026-10-19,no,911 992.2,Carrera 4S,2026,,,230000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2026-porsche-911-carrera-s-7/,Paint-to-sample; aftermarket HRE wheels; Modified
+2026-12-11,no,911 992.2,Carrera 4S,2026,PDK,1000,161000,not sold,Bring a Trailer,"Scottsdale, Arizona",https://www.classic.com/veh/2026-porsche-911-carrera-4s-wp0ch2a93ts237413-pe5Xdap/,High bid
 2025-08-02,no,911 992.2,Carrera S,2025,,,156000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2025-porsche-911-carrera-s-cabriolet/,Cabriolet; High bid
 2026-03-13,no,911 992.2,Carrera S,2025,,1500,166000,sold,Bring a Trailer,,https://bringatrailer.com/listing/2025-porsche-911-carrera-s-coupe-3/,
 2026-08-10,no,911 992.2,Carrera S,2026,,,153000,not sold,Bring a Trailer,,https://bringatrailer.com/listing/2026-porsche-911-carrera-s-4/,High bid
