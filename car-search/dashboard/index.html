@@ -62,8 +62,8 @@
         <tbody data-draw="f30table"></tbody>
       </table>
     </div>
-    <p class="pt-sub" style="margin-top:12px"><b>How it is worked out.</b> In July 2030 a 2026 car will be 4 years old and a 2022 car will be 8. For each one, the estimate looks at unmodified coupes of the same trim that were already that old, give or take a year, when they sold at auction in the last 24 months. It raises or lowers each sale price by how much more or less the newer design cost when new, after inflation. The 2025 and 2026 cars cost about 8% more than the earlier design as a Carrera and about 11% more as a Carrera S. The best guess is the middle result, and the likely range covers the middle half of them. "Yes" means the whole likely range is within the budget, and "Probably" means the best guess is within it but the top of the range is not.</p>
-    <p class="pt-sub"><b>How far to trust it.</b> No estimate this far ahead rates better than medium confidence. Medium means at least 10 sales, including at least 3 of cars exactly the right age. Anything else is low, and a car with fewer than 3 sales at the right age says so. The range shows how much these cars differ from one another, and it does not allow for the whole used market rising or falling before 2030. Auction cars usually have low mileage, so a car with more miles should cost less, while a dealer usually asks more than an auction price.</p>
+    <p class="pt-sub" style="margin-top:12px"><b>How it is worked out.</b> In July 2030 a 2026 car will be 4 years old and a 2022 car will be 8. For each one, the estimate looks at unmodified coupes of the same trim that were already that old when they sold at auction in the last 12 months. Where fewer than three cars of exactly that age sold, it also counts cars one model year older or newer. Cabriolets are left out because they can sell for more. It raises or lowers each sale price by how much more or less the newer design cost when new, after inflation. The 2025 and 2026 cars cost about 8% more than the earlier design as a Carrera and about 11% more as a Carrera S. The best guess is the middle result. The likely range covers the middle half of the sales within one model year of the right age. "Yes" means the whole likely range is within the budget, and "Probably" means the best guess is within it but the top of the range is not.</p>
+    <p class="pt-sub"><b>How far to trust it.</b> No estimate this far ahead rates better than medium confidence. Medium means at least 10 sales within one model year of the right age, including at least 3 at exactly the right age. Anything else is low, and a car with fewer than 3 sales at the right age says so. The range shows how much these cars differ from one another, and it does not allow for the whole used market rising or falling before 2030. Auction cars usually have low mileage, so a car with more miles should cost less, while a dealer usually asks more than an auction price.</p>
     <h3 class="pt-h3" id="plan2030-table">The middle auction price for each model year</h3>
     <p class="pt-sub">The median is the middle price: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> therefore does not rule a car out, because cheaper ones can come up. The cars for sale listed above are within the budget today. The median tells you how good a price <span data-draw="p30plan">—</span> would be for that year.</p>
     <p class="pt-sub">The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices. The estimates for 2030 are in the table above this one.</p>
@@ -253,18 +253,18 @@
 
   dash.calc('forecast2030', {
     title: 'Estimated price of each car in July 2030',
-    description: 'Estimate in today\'s dollars for a base Carrera and Carrera S of each model year from 2022 to 2026 in July 2030. Uses unmodified coupes of the same trim sold at auction in the last 24 months at the age the car will be in July 2030, give or take a model year, adjusted for how much the newer design cost when new after inflation. Best guess is the median and the range is the middle half of the results.',
+    description: 'Estimate in today\'s dollars for a base Carrera and Carrera S of each model year from 2022 to 2026 in July 2030. Uses unmodified coupes of the same trim sold at auction in the last 12 months, adjusted for how much the newer design cost when new after inflation. Best guess is the median of cars at exactly the age the car will be in July 2030, or of cars within one model year of it where fewer than three sold. The range is the middle half of the sales within one model year.',
     inputs: ['sales'],
     fn: (sales) => {
-      const from = new Date(); from.setUTCMonth(from.getUTCMonth() - 24);
+      const from = new Date(); from.setUTCMonth(from.getUTCMonth() - 12);
       const sold = sales.filter((r) => /^911/.test(r.family) && NEW_PRICE[r.trim] && NEW_PRICE[r.trim][+r.model_year] && r.outcome === 'sold' && +r.price > 0 && !/modified|cabriolet|targa/i.test(r.notes || '') && !/cabriolet|targa|wp0[bc]/i.test(r.url || ''))
         .map((r) => ({trim: r.trim, my: +r.model_year, p: +r.price, d: parse(r.date)})).filter((r) => r.d && r.d >= from);
       const when = (d) => d.getUTCFullYear() + (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 31557600000;
       const k = (v) => Math.round(v / 1000) * 1000;
       return ['Carrera', 'Carrera S'].flatMap((trim) => [2022, 2023, 2024, 2025, 2026].map((year) => {
         const use = sold.filter((r) => r.trim === trim).map((r) => ({...r, off: Math.abs(Math.round(year - (BUY - when(r.d))) - r.my), v: r.p * newCost(trim, year) / newCost(trim, r.my)})).filter((r) => r.off <= 1);
-        const v = use.map((r) => r.v).sort(d3.ascending), n = v.length, same = use.filter((r) => r.off === 0).length;
-        const est = n ? k(d3.median(v)) : null, low = n ? k(d3.quantile(v, 0.25)) : null, high = n ? k(d3.quantile(v, 0.75)) : null;
+        const v = use.map((r) => r.v).sort(d3.ascending), n = v.length, exact = use.filter((r) => r.off === 0).map((r) => r.v), same = exact.length;
+        const est = n ? k(d3.median(same >= 3 ? exact : v)) : null, low = n ? Math.min(est, k(d3.quantile(v, 0.25))) : null, high = n ? Math.max(est, k(d3.quantile(v, 0.75))) : null;
         const fit = !n ? null : high <= PLAN ? 'Yes' : est <= PLAN ? 'Probably' : low <= PLAN ? 'Probably not' : 'No';
         return {key: trim + ' ' + year, label: year + ' ' + trim.replace(' ', '\u00a0'), age: 2030 - year, est, low, high, n, same, fit, conf: n >= 10 && same >= 3 ? 'Medium' : 'Low'};
       })).sort((a, b) => d3.ascending(a.est ?? 1e9, b.est ?? 1e9) || d3.ascending(a.label, b.label));
@@ -407,7 +407,7 @@
       add(r.est == null ? 'No sales' : fmt(r.est), 'num').style.fontWeight = '600';
       add(r.est == null ? '—' : fmt(r.low) + ' to ' + fmt(r.high), 'num');
       add(r.fit ?? '—', r.est != null && r.est <= PLAN ? 'good' : '');
-      add(r.conf + ', ' + r.n + (r.n === 1 ? ' sale' : ' sales') + (r.same < 3 ? ' (only ' + r.same + ' of the right age)' : ''));
+      add(r.conf + ', ' + r.n + (r.n === 1 ? ' sale' : ' sales') + (r.same < 3 ? ' (' + (r.same ? 'only ' + r.same : 'none') + ' of the right age)' : ''));
       el.append(tr);
     }
   });
