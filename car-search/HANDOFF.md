@@ -9,6 +9,7 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
 ## About me and the search
 - I live near ZIP 21904 (Port Deposit, MD). Willing to buy up to ~200+ miles away or have a car shipped.
 - Budget: under $140K. Not buying immediately (waiting on a job outcome), so this is tracking and research.
+- The 2030 car (set 2027-01-01): I plan to buy a used 911 for everyday driving in July 2030, with a budget of $125,000 in today's dollars. It can be any base Carrera or Carrera S of model year 2022 to 2026. Judge it on price, with no limit by generation or age. This replaces the earlier target of a 992.2 base Carrera alone.
 - Currently drive a 2019 Audi S5. Want Android Auto: only 2022+ 992.1 911s have it from the factory; CarPlay-only cars (991.2, 718) are OK as a fallback with a spare iPhone.
 - Candidate models:
   - SCOPE (2026-12-08): model year 2022 or newer only. No GTS of any 911 kind, not even for reference.
@@ -30,7 +31,7 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
   - `sales.csv` – dated auction results (sold price or unsold high bid) per model/trim with source URL.
   - `dashboard/index.html` – source of the dashboard page.
   - `README.md` – column/status definitions.
-- Dashboard (Claude artifact, "Data" type): https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst — "Porsche Price Tracker". Price-over-time chart per trim (dots + 6-month median), target-price table (12-month median and 25th–75th pct), and best-deals table. It reads the two CSVs as uploaded files via store docs `datasets/sales` and `datasets/listings` (update with the ArtifactData tool: upload new CSV with Artifact `asset: true`, then `update` the dataset doc's `source.url` and `updated` {at, by}, pinned with `if_version`).
+- Dashboard (Claude artifact, "Data" type): https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst — "Porsche Price Tracker". A section on the 2030 car (each base Carrera and Carrera S of model year 2022 to 2026 compared with $125,000), price-over-time chart per trim (dots + 6-month median), target-price table (12-month median and 25th–75th pct), and best-deals table. It reads the two CSVs as uploaded files via store docs `datasets/sales` and `datasets/listings` (update with the ArtifactData tool: upload new CSV with Artifact `asset: true`, then `update` the dataset doc's `source.url` and `updated` {at, by}, pinned with `if_version`).
 - Monthly routine already exists: trigger `trig_017qtWttsN84wCVQCszoyyJr` ("Porsche price tracker monthly", 1st of each month 8:48am ET, fresh cloud session) that appends new sales, rechecks listings, re-uploads both files and reports best deals. Don't create a duplicate.
 
 ## What I want you to do now (with browser access)

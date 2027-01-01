@@ -5,6 +5,7 @@
 .pt-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
 .pt-lede{font-size:17px;max-width:62ch;margin:0;color:var(--color-fg)}
 .pt-lede b{font-weight:600;white-space:nowrap}
+.pt-lede b.pt-wrap{white-space:normal}
 .pt-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
 .pt-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
 .pt-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 12px}
@@ -28,6 +29,9 @@
 .pt .good{color:var(--color-ok)}
 .pt .bad{color:var(--color-bad)}
 .pt-empty{color:var(--color-fg-muted);font-size:14px;margin:8px 0 0}
+.pt .pt-fit th,.pt .pt-fit td{white-space:normal;vertical-align:top}
+.pt .pt-fit th{vertical-align:bottom}
+@media (max-width:520px){.pt .pt-fit th,.pt .pt-fit td{padding-left:4px;padding-right:4px}}
 .pt-big{font-family:var(--font-anthropic-serif);font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 8px}
 .pt-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
 .pt-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 4px}
@@ -42,18 +46,23 @@
 
   <section class="pt-card" id="plan2030">
     <h2>The 2030 car</h2>
-    <p class="pt-sub">The retirement plan budgets $125,000 (today's dollars) for a used 992.2 base Carrera (changed from the Carrera S on December 29, 2026), about 3–5 years old, bought July 2030. The Carrera S rows stay for comparison. The 992.2 began with the 2025 model year, so every sale so far is a 2025 or 2026 car, at most a year or two old, and its price overstates a 2030 purchase. The forecast scales today's median by how much the 992.1 lost between age 2 and age 4 (Carrera rate for Carrera and T, S rate for S). It is an estimate, not a car for sale, and likely on the high side, since it ignores the first years' drop. Unmodified coupe auction sales only; last 12 months, or 24 where fewer than three sold. Click a sale to open it.</p>
+    <p class="pt-sub">The retirement plan budgets <span data-draw="p30plan">—</span> in today's dollars for a used 911 bought in July 2030. It can be a base Carrera or a Carrera S from any model year between 2022 and 2026, and the choice comes down to price.</p>
+    <p class="pt-lede">Selling at or under <span data-draw="p30plan">—</span> today: <b class="pt-wrap" data-draw="p30under" data-source="plan2030">—</b>.</p>
+    <h3 class="pt-h3" id="plan2030-table">Today's auction price of each model year, compared with the budget</h3>
+    <p class="pt-sub">The car furthest under the budget comes first. Each price is the median of unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices, not a forecast for 2030, when every one of these cars will be older.</p>
     <div class="pt-scroll">
-      <table data-source="plan2030" data-row-key="key">
-        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Today (2025–26 models)</th><th class="num" data-field="n">Sales</th><th class="num" data-field="est">Forecast at 4 yr old, 2029–30</th><th class="num" data-field="vs">vs $125K plan</th></tr></thead>
+      <table class="pt-fit" data-source="plan2030" data-row-key="key">
+        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Median sale price</th><th class="num" data-field="n">Number of sales</th><th class="num" data-field="gap">Compared with <span data-draw="p30plan">—</span></th></tr></thead>
         <tbody data-draw="p30table"></tbody>
       </table>
     </div>
-    <ul class="pt-list" data-draw="p30sales"></ul>
+    <h3 class="pt-h3" id="plan2030-sales">The sales behind each median</h3>
+    <p class="pt-sub">In the same order as the table, with the newest sale of each car first. Click a sale to open it.</p>
+    <ul class="pt-list" data-draw="p30sales" data-source="plan2030"></ul>
     <h3 class="pt-h3">How fast the 911 loses value</h3>
-    <p class="pt-sub">The 992.1 today, by model year: what a 2-, 3- and 4-year-old car sells for. The best preview of where a 2025–27 car will sit by 2030.</p>
+    <p class="pt-sub">Today's median auction price of the 2022 to 2024 cars by model year, with the number of sales in parentheses. This is the best preview of what a 2025 or 2026 car will have lost by 2030.</p>
     <div class="pt-scroll">
-      <table data-source="dep2030" data-row-key="key">
+      <table class="pt-fit" data-source="dep2030" data-row-key="key">
         <thead><tr><th data-field="year">Model year</th><th class="num" data-field="age">Age</th><th class="num" data-field="carrera">Carrera</th><th class="num" data-field="s">Carrera S</th></tr></thead>
         <tbody data-draw="deptable"></tbody>
       </table>
@@ -192,30 +201,26 @@
   });
 
   const PLAN = 125000;
+  // A Porsche VIN that starts WP0C is a cabriolet and WP0B a Targa, which catches open cars whose notes don't say so.
   const coupe = (sales, fam, trim, year) => {
     const now = new Date();
     const ago = (m) => { const d = new Date(now); d.setUTCMonth(d.getUTCMonth() - m); return d; };
-    const rows = sales.filter((r) => r.family === fam && r.trim === trim && r.outcome === 'sold' && r.price && !/modified|cabriolet|targa/i.test(r.notes || '') && (year == null || +r.model_year === year)).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d);
+    const rows = sales.filter((r) => r.family === fam && r.trim === trim && r.outcome === 'sold' && r.price && !/modified|cabriolet|targa/i.test(r.notes || '') && !/cabriolet|targa|wp0[bc]/i.test(r.url || '') && (year == null || +r.model_year === year)).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d);
     let win = 12, use = rows.filter((r) => r.d >= ago(12));
     if (use.length < 3) { use = rows.filter((r) => r.d >= ago(24)); win = 24; }
     return {use, win, n: use.length, median: use.length ? Math.round(d3.median(use, (r) => r.p)) : null};
   };
 
   dash.calc('plan2030', {
-    title: 'The 2030 car vs the plan',
-    description: 'Median unmodified coupe auction price of the 992.2 Carrera and Carrera S against the retirement plan\'s $125,000.',
+    title: 'The 2030 car compared with the budget',
+    description: 'Median auction price of unmodified base Carrera and Carrera S coupes for each model year from 2022 to 2026, compared with the retirement plan\'s $125,000. Last 12 months, or 24 months where fewer than three sold. Cabriolets and unsold bids are left out.',
     inputs: ['sales'],
-    fn: (sales) => {
-      const yNow = new Date().getUTCFullYear();
-      const ratio = (trim) => { const a2 = coupe(sales, '911 992.1', trim, yNow - 2).median, a4 = coupe(sales, '911 992.1', trim, yNow - 4).median; return a2 && a4 ? a4 / a2 : null; };
-      const rC = ratio('Carrera'), rS = ratio('Carrera S');
-      return ['Carrera', 'Carrera T', 'Carrera S'].map((trim) => {
-        const c = coupe(sales, '911 992.2', trim);
-        const r = trim === 'Carrera S' ? rS : rC;
-        const est = c.median != null && r ? Math.round(c.median * r / 500) * 500 : null;
-        return {key: trim, label: '992.2 ' + trim, median: c.median, n: c.n, win: c.win, est, vs: est == null ? null : est - PLAN, sales: c.use.map((q) => ({year: q.model_year, trim, p: q.p, date: q.date, venue: q.venue, url: q.url}))};
-      });
-    }
+    fn: (sales) => ['Carrera', 'Carrera S'].flatMap((trim) => [2022, 2023, 2024, 2025, 2026].map((year) => {
+      const c = coupe(sales, year >= 2025 ? '911 992.2' : '911 992.1', trim, year);
+      const vs = c.median == null ? null : c.median - PLAN;
+      const gap = vs == null ? null : vs === 0 ? 'Exactly on budget' : '$' + d3.format(',')(Math.abs(vs)) + (vs < 0 ? ' under' : ' over');
+      return {key: trim + ' ' + year, label: year + ' ' + trim.replace(' ', '\u00a0'), median: c.median, n: c.n, win: c.win, vs, gap, sales: c.use.map((q) => ({year: q.model_year, trim, p: q.p, date: q.date, venue: q.venue, url: q.url}))};
+    })).sort((a, b) => d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9) || d3.ascending(a.label, b.label))
   });
 
   dash.calc('dep2030', {
@@ -300,6 +305,13 @@
   dash.draw('dtable', (el) => carRows(el, 'deals', true));
   dash.draw('utable', (el) => carRows(el, 'unchecked', false));
 
+  dash.draw('p30plan', (el) => { el.textContent = fmt(PLAN); });
+  dash.draw('p30under', (el) => {
+    const d = dash.data('plan2030');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const cars = d.data.filter((r) => r.vs != null && r.vs <= 0).map((r) => r.label + (r.n < 3 ? ' (thin)' : ''));
+    el.textContent = cars.length ? cars.join(', ') : 'none of these cars';
+  });
   dash.draw('p30table', (el) => {
     const d = dash.data('plan2030');
     el.replaceChildren();
@@ -309,10 +321,9 @@
       tr.setAttribute('data-key', r.key);
       const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
       add(r.label);
-      add(r.median == null ? '—' : fmt(r.median), 'num').style.fontWeight = '600';
-      add(r.n + (r.n < 3 ? ' (thin)' : '') + ', ' + r.win + ' mo', 'num');
-      add(r.est == null ? '—' : '≈ ' + fmt(r.est), 'num').style.fontWeight = '600';
-      add(signed(r.vs), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
+      add(r.median == null ? 'No sales' : fmt(r.median), 'num').style.fontWeight = '600';
+      add(r.n + ' in ' + r.win + ' months' + (r.n && r.n < 3 ? ' (thin)' : ''), 'num');
+      add(r.gap ?? '—', 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
       el.append(tr);
     }
   });
@@ -362,7 +373,7 @@
     for (const r of d.data) {
       const tr = document.createElement('tr');
       tr.setAttribute('data-key', r.key);
-      [String(r.year), r.age + ' yr', cell(r.carrera, r.cn), cell(r.s, r.sn)].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'num'; tr.append(td); });
+      [String(r.year), r.age + '\u00a0yr', cell(r.carrera, r.cn), cell(r.s, r.sn)].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'num'; tr.append(td); });
       el.append(tr);
     }
   });

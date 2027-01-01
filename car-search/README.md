@@ -15,6 +15,8 @@ A clean title alone is not `clean`.
 
 Scope (Frank, 2026-12-08): model year 2022 or newer, no GTS (911 GTS excluded; 718 GTS 4.0 is the only 718). Includes the 992.2 (2025+, family `911 992.2`) as well as 992.1 (2022-24). Targets are per trim and per model year; a year with fewer than three sales falls back to the trim's 2022+ target.
 
+2030 car (Frank, 2027-01-01): the car to buy in July 2030, on a budget of $125,000 in today's dollars, is any base Carrera or Carrera S of model year 2022 to 2026. The choice is made on price, with no limit by generation or age. This replaces the earlier target of a 992.2 base Carrera alone. The dashboard's "The 2030 car" section compares each trim and model year with $125,000, using unmodified coupes sold in the last 12 months (24 months where fewer than three sold). It leaves out cabriolets, including cars whose VIN in the sale link starts `WP0C`, because some of those have no "Cabriolet" note in `sales.csv`.
+
 Recommendations and the dashboard's deals table show only rows that are `available`, `clean`, 2022+, and $140K or less. `unknown` rows stay in the file until their history is checked.
 
 ## Price tracker
