@@ -31,6 +31,7 @@
 .pt-big{font-family:var(--font-anthropic-serif);font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 8px}
 .pt-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
 .pt-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 4px}
+.pt-link{color:var(--color-accent, #2563eb);text-decoration:underline;text-underline-offset:2px}
 </style>
 
 <div class="pt">
@@ -41,7 +42,7 @@
 
   <section class="pt-card" id="plan2030">
     <h2>The 2030 car</h2>
-    <p class="pt-sub">The retirement plan budgets $125,000 (today's dollars) for a used 992.2 911, about 3–5 years old, bought July 2030. The 992.2 began with the 2025 model year, so every sale so far is a 2025 or 2026 car, at most a year or two old, and its price overstates a 2030 purchase. The forecast scales today's median by how much the 992.1 lost between age 2 and age 4 (Carrera rate for Carrera and T, S rate for S). It is an estimate, not a car for sale, and likely on the high side, since it ignores the first years' drop. Unmodified coupe auction sales only; last 12 months, or 24 where fewer than three sold. Click a sale to open it.</p>
+    <p class="pt-sub">The retirement plan budgets $125,000 (today's dollars) for a used 992.2 base Carrera (changed from the Carrera S on December 29, 2026), about 3–5 years old, bought July 2030. The Carrera S rows stay for comparison. The 992.2 began with the 2025 model year, so every sale so far is a 2025 or 2026 car, at most a year or two old, and its price overstates a 2030 purchase. The forecast scales today's median by how much the 992.1 lost between age 2 and age 4 (Carrera rate for Carrera and T, S rate for S). It is an estimate, not a car for sale, and likely on the high side, since it ignores the first years' drop. Unmodified coupe auction sales only; last 12 months, or 24 where fewer than three sold. Click a sale to open it.</p>
     <div class="pt-scroll">
       <table data-source="plan2030" data-row-key="key">
         <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Today (2025–26 models)</th><th class="num" data-field="n">Sales</th><th class="num" data-field="est">Forecast at 4 yr old, 2029–30</th><th class="num" data-field="vs">vs $125K plan</th></tr></thead>
@@ -57,6 +58,21 @@
         <tbody data-draw="deptable"></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="pt-card" id="gts2025" data-embeddable>
+    <h2>2025 718 GTS 4.0 (last gas 718)</h2>
+    <p class="pt-sub">Porsche ended gas 718 production in October 2025, so the 2025 Cayman GTS 4.0 and Boxster GTS 4.0 are the last six-cylinder 718s. Sales below are unmodified 2025 cars sold at auction in the last 12 months; unsold high bids are left out. Click a sale or a car to open it.</p>
+    <h3 class="pt-h3" id="gts2025-sales">Auction sales in the last 12 months</h3>
+    <ul class="pt-list" data-draw="g25stats" data-source="gts25sales"></ul>
+    <h3 class="pt-h3">Each sale, newest first</h3>
+    <ul class="pt-list" data-draw="g25sales" data-source="gts25sales"></ul>
+    <h3 class="pt-h3" id="gts2025-forsale">For sale now at $140,000 or less</h3>
+    <p class="pt-sub">Confirmed available 2025 Cayman and Boxster GTS 4.0 cars. Silver, gray and red come first and are marked ★.</p>
+    <ul class="pt-list" data-draw="g25list" data-source="gts25list"></ul>
+    <h3 class="pt-h3" id="gts2025-estimate">Price estimate</h3>
+    <p class="pt-sub">This is Claude's estimate, not a sale or a listing. It is updated with each monthly run.</p>
+    <p data-draw="g25est" data-source="gts25est" data-field="text" data-row="0">—</p>
   </section>
 
   <section class="pt-card" id="history">
@@ -80,6 +96,12 @@
     </div>
     <div class="pt-fig" data-draw="chart" data-source="sales"></div>
     <div class="pt-key"><span><i data-draw="kdot"></i>Sold</span><span><i data-draw="kopen"></i>Not sold (high bid)</span><span><i class="line" data-draw="kline"></i>6-month median</span></div>
+    <h3 class="pt-h3">Recent auction results</h3>
+    <p class="pt-sub">The trim picked above: its 12 most recent 2022-or-newer results, newest first, with color where known. Click one to open it.</p>
+    <ul class="pt-list" data-draw="hsales" data-source="sales"></ul>
+    <h3 class="pt-h3">Seen for sale, not yet confirmed</h3>
+    <p class="pt-sub">The trim picked above: 2022-or-newer listings at $140K or less that are not confirmed for this tracker yet. Most were found on classic.com and their accident history hasn't been checked. Others are listed only on Cars.com, which showed a bot check on the December 24, 2026 check, so they were not rechecked and may be gone. For research only; none of these is a deal yet. ★ marks silver, gray or red.</p>
+    <ul class="pt-list" data-draw="hseen" data-source="listings"></ul>
   </section>
 
   <section class="pt-card" id="targets">
@@ -95,7 +117,7 @@
 
   <section class="pt-card" id="deals">
     <h2>Best current deals</h2>
-    <p class="pt-sub">2022-or-newer cars at $140K or less, confirmed available with no reported accident or flood history, ranked by price against the same model year's target; within about $5K, silver, then gray, then red come first (★). Click a car to open its listing. Hover a target to see which one was used.</p>
+    <p class="pt-sub">2022-or-newer cars at $140K or less, confirmed available with no reported accident or flood history, ranked by price against the same model year's target; within about $5K, silver, then gray, then red come first (★). Click a car to open its listing. Hover a target to see which one was used. Last checked December 24, 2026: each car's own listing page, or its classic.com page where the dealer listing is on Cars.com, which showed a bot check and could not be read; cars listed only on Cars.com were left out.</p>
     <div class="pt-scroll">
       <table data-source="deals" data-row-key="id">
         <thead><tr><th data-field="car">Car</th><th data-field="ext_color">Color</th><th class="num" data-field="miles">Miles</th><th class="num" data-field="price">Price</th><th class="num" data-field="target">Target</th><th class="num" data-field="vs">vs target</th><th data-field="seller">Seller</th><th data-field="url">Listing</th></tr></thead>
@@ -226,7 +248,7 @@
   const sel = document.querySelectorAll('#trimSel');
   for (const s of sel) {
     s.value = window.ptSel;
-    s.addEventListener('change', () => { window.ptSel = s.value; for (const n of ['chart', 'selname', 'target', 'tcount', 'twin', 'tlow', 'thigh']) dash.draw(n); });
+    s.addEventListener('change', () => { window.ptSel = s.value; for (const n of ['chart', 'hsales', 'hseen', 'selname', 'target', 'tcount', 'twin', 'tlow', 'thigh']) dash.draw(n); });
   }
 
   const tRow = () => { const t = dash.data('targets'); return t.status === 'ok' ? t.data.find((r) => r.key === window.ptSel) : null; };
@@ -256,7 +278,7 @@
   });
 
   const signed = (v) => (v == null ? '—' : (v > 0 ? '+' : '−') + fmt(Math.abs(v)));
-  const link = (td, text, url) => { if (/^https?:\/\//.test(url || '')) { const a = document.createElement('a'); a.href = url; a.textContent = text; a.target = '_blank'; a.rel = 'noopener'; td.append(a); } else td.textContent = text; return td; };
+  const link = (td, text, url) => { if (/^https?:\/\//.test(url || '')) { const a = document.createElement('a'); a.className = 'pt-link'; a.href = url; a.textContent = text; td.append(a); } else td.textContent = text; return td; };
   const carRows = (el, name, withTarget) => {
     const d = dash.data(name);
     el.replaceChildren();
@@ -290,7 +312,7 @@
       add(r.median == null ? '—' : fmt(r.median), 'num').style.fontWeight = '600';
       add(r.n + (r.n < 3 ? ' (thin)' : '') + ', ' + r.win + ' mo', 'num');
       add(r.est == null ? '—' : '≈ ' + fmt(r.est), 'num').style.fontWeight = '600';
-      add(signed(r.vs),'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
+      add(signed(r.vs), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
       el.append(tr);
     }
   });
@@ -301,6 +323,34 @@
     for (const r of d.data) for (const s of r.sales.sort((a, b) => d3.descending(a.date, b.date))) {
       const li = document.createElement('li');
       link(li, s.year + ' ' + s.trim + ' · ' + fmt(s.p) + ' · ' + showDate(parse(s.date)) + (s.venue ? ' · ' + s.venue : ''), s.url);
+      el.append(li);
+    }
+  });
+  const none = (el, txt) => { const li = document.createElement('li'); li.textContent = txt; el.append(li); };
+  dash.draw('hsales', (el) => {
+    const s = dash.data('sales');
+    el.replaceChildren();
+    if (s.status !== 'ok') { none(el, '—'); return; }
+    const [fam, trim] = window.ptSel.split('|');
+    const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price && +r.model_year >= 2022 && r.date).sort((a, b) => d3.descending(a.date, b.date)).slice(0, 12);
+    if (!rows.length) { none(el, 'No results recorded for this trim yet.'); return; }
+    for (const r of rows) {
+      const li = document.createElement('li');
+      link(li, r.model_year + ' ' + r.trim + (r.trans ? ' · ' + r.trans : '') + (r.ext_color ? ' · ' + r.ext_color : '') + ' · ' + fmt(+r.price) + (r.outcome === 'sold' ? '' : ' high bid, not sold') + ' · ' + showDate(parse(r.date)) + (r.venue ? ' · ' + r.venue : '') + (/modified/i.test(r.notes || '') ? ' · modified' : ''), r.url);
+      el.append(li);
+    }
+  });
+  dash.draw('hseen', (el) => {
+    const l = dash.data('listings');
+    el.replaceChildren();
+    if (l.status !== 'ok') { none(el, '—'); return; }
+    const [fam, trim] = window.ptSel.split('|');
+    const rows = l.data.filter((r) => r.status === 'unverified' && !/reported|suspected/.test(r.damage_history || '') && r.trim === trim && +r.year >= 2022 && famOf(+r.year, r.trim) === fam && +r.price > 0 && +r.price <= 140000)
+      .sort((a, b) => d3.ascending(CR(a.ext_color), CR(b.ext_color)) || d3.ascending(+a.price, +b.price));
+    if (!rows.length) { none(el, 'None spotted for this trim.'); return; }
+    for (const r of rows) {
+      const li = document.createElement('li');
+      link(li, (CR(r.ext_color) < 3 ? '★ ' : '') + r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : '') + ' · ' + (r.ext_color || 'color unknown') + ' · ' + fmt(+r.price) + (r.miles ? ' · ' + d3.format(',')(+r.miles) + ' mi' : '') + (r.seller ? ' · ' + r.seller : '') + (r.location ? ', ' + r.location : ''), r.url);
       el.append(li);
     }
   });
@@ -315,6 +365,89 @@
       [String(r.year), r.age + ' yr', cell(r.carrera, r.cn), cell(r.s, r.sn)].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'num'; tr.append(td); });
       el.append(tr);
     }
+  });
+
+  const G25 = [['cayman', 'Cayman GTS 4.0'], ['boxster', 'Boxster GTS 4.0']];
+  dash.calc('gts25sales', {
+    title: '2025 718 GTS 4.0 auction sales',
+    description: 'Unmodified 2025 Cayman GTS 4.0 and Boxster GTS 4.0 cars sold at auction in the last 12 months: count, median, lowest, highest and latest sale.',
+    inputs: ['sales'],
+    fn: (sales) => {
+      const from = new Date(); from.setUTCMonth(from.getUTCMonth() - 12);
+      return G25.map(([key, trim]) => {
+        const rows = sales.filter((r) => r.family === '718 982' && r.trim === trim && +r.model_year === 2025 && r.outcome === 'sold' && +r.price > 0 && !/modified/i.test(r.notes || '') && d3.utcParse('%Y-%m-%d')(r.date) >= from)
+          .map((r) => ({p: +r.price, date: r.date, venue: r.venue || '', url: r.url || '', trans: r.trans || '', miles: r.miles ? +r.miles : null}))
+          .sort((a, b) => d3.descending(a.date, b.date));
+        const last = rows[0];
+        return {key, label: '2025 ' + trim, n: rows.length, median: rows.length ? Math.round(d3.median(rows, (r) => r.p)) : null, low: rows.length ? d3.min(rows, (r) => r.p) : null, high: rows.length ? d3.max(rows, (r) => r.p) : null, last_price: last ? last.p : null, last_date: last ? last.date : null, last_venue: last ? last.venue : null, last_url: last ? last.url : null, sales: rows};
+      });
+    }
+  });
+  dash.calc('gts25list', {
+    title: '2025 718 GTS 4.0 for sale',
+    description: 'Confirmed-available 2025 Cayman GTS 4.0 and Boxster GTS 4.0 listings at $140,000 or less, silver, gray and red first, then by price.',
+    inputs: ['listings'],
+    fn: (listings) => listings
+      .filter((r) => r.status === 'available' && +r.year === 2025 && /^(Cayman|Boxster) GTS 4\.0$/.test(r.trim || '') && +r.price > 0 && +r.price <= 140000)
+      .map((r) => ({id: r.id, car: r.year + ' ' + r.trim, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, history: r.damage_history || '', seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', cr: CR(r.ext_color)}))
+      .sort((a, b) => d3.ascending(a.cr, b.cr) || d3.ascending(a.price, b.price))
+  });
+  const g25mark = (el, src, field, where) => { el.setAttribute('data-source', src); el.setAttribute('data-field', field); el.setAttribute('data-where', where); return el; };
+  const g25span = (parent, text, src, field, where) => { const b = document.createElement('b'); b.textContent = text; parent.append(g25mark(b, src, field, where)); return b; };
+  dash.draw('g25stats', (el) => {
+    const d = dash.data('gts25sales');
+    el.replaceChildren();
+    if (d.status === 'error') { none(el, 'The auction sales failed to load.'); return; }
+    if (d.status !== 'ok') { none(el, '—'); return; }
+    for (const r of d.data) {
+      const li = document.createElement('li');
+      const w = 'key=' + r.key;
+      li.append(r.label + ': ');
+      if (!r.n) { li.append('no sales in the last 12 months.'); el.append(li); continue; }
+      g25span(li, String(r.n), 'gts25sales', 'n', w);
+      li.append(r.n === 1 ? ' sold, at ' : ' sold, median ');
+      g25span(li, fmt(r.median), 'gts25sales', 'median', w);
+      if (r.n > 1) { li.append(', ranging from '); g25span(li, fmt(r.low), 'gts25sales', 'low', w); li.append(' to '); g25span(li, fmt(r.high), 'gts25sales', 'high', w); }
+      li.append('. The latest sold for ');
+      g25span(li, fmt(r.last_price), 'gts25sales', 'last_price', w);
+      li.append(' on ' + showDate(parse(r.last_date)) + (r.last_venue ? ' at ' + r.last_venue : '') + '.');
+      if (r.n < 3) li.append(' Too few sales to call this a firm price.');
+      el.append(li);
+    }
+  });
+  dash.draw('g25sales', (el) => {
+    const d = dash.data('gts25sales');
+    el.replaceChildren();
+    if (d.status !== 'ok') { none(el, '—'); return; }
+    const all = d.data.flatMap((r) => r.sales.map((s) => ({...s, label: r.label}))).sort((a, b) => d3.descending(a.date, b.date));
+    if (!all.length) { none(el, 'No 2025 cars sold at auction in the last 12 months.'); return; }
+    for (const s of all) {
+      const li = document.createElement('li');
+      link(li, s.label + (s.trans ? ' · ' + s.trans : '') + ' · ' + fmt(s.p) + ' · ' + showDate(parse(s.date)) + (s.venue ? ' · ' + s.venue : ''), s.url);
+      el.append(li);
+    }
+  });
+  const g25hist = (h) => (h === 'clean' ? 'no accidents reported' : /reported|suspected/.test(h) ? 'accident reported' : 'accident history not checked yet');
+  dash.draw('g25list', (el) => {
+    const d = dash.data('gts25list');
+    el.replaceChildren();
+    if (d.status === 'error') { none(el, 'The listings failed to load.'); return; }
+    if (d.status !== 'ok') { none(el, '—'); return; }
+    if (!d.data.length) { none(el, 'No confirmed-available 2025 GTS 4.0 at $140,000 or less right now.'); return; }
+    for (const r of d.data) {
+      const li = document.createElement('li');
+      const w = 'id=' + r.id;
+      link(li, (r.cr < 3 ? '★ ' : '') + r.car, r.url);
+      li.append(' · ' + (r.ext_color || 'color unknown') + (r.miles != null ? ' · ' + d3.format(',')(r.miles) + ' mi' : '') + ' · ');
+      g25span(li, fmt(r.price), 'gts25list', 'price', w);
+      li.append(' · ' + g25hist(r.history) + (r.seller ? ' · ' + r.seller : ''));
+      el.append(li);
+    }
+  });
+  dash.draw('g25est', (el) => {
+    const d = dash.data('gts25est');
+    const t = d.status === 'ok' && d.data.length ? d.data[0].text : '';
+    el.textContent = t || (d.status === 'loading' ? '—' : 'No estimate saved yet.');
   });
 
   dash.draw('chart', (el) => {
@@ -339,12 +472,13 @@
     if (tr) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tr.median)).attr('y2', y(tr.median)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
     if (med.length > 1) svg.append('path').datum(med).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
     const tip = d3.select(el).append('div').attr('class', 'pt-tip').style('display', 'none');
-    svg.append('g').selectAll('circle').data(rows).join('circle')
+    svg.append('g').selectAll('a').data(rows).join('a')
+      .attr('href', (r) => (/^https?:\/\//.test(r.url || '') ? r.url : null))
+      .append('circle')
       .attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.p)).attr('r', 6)
       .style('fill', (r) => (r.outcome === 'sold' ? dash.colors[0] : 'var(--color-panel)'))
       .style('stroke', dash.colors[0]).attr('stroke-width', 1.5)
       .style('cursor', (r) => (/^https?:\/\//.test(r.url || '') ? 'pointer' : null))
-      .on('click', (ev, r) => { if (/^https?:\/\//.test(r.url || '')) window.open(r.url, '_blank', 'noopener'); })
       .on('pointerenter', (ev, r) => {
         tip.style('display', null).html('');
         tip.append('div').append('b').text(fmt(r.p) + (r.outcome === 'sold' ? '' : ' high bid'));
