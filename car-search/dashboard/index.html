@@ -30,7 +30,7 @@
 .pt-empty{color:var(--color-fg-muted);font-size:14px;margin:8px 0 0}
 .pt .pt-fit th,.pt .pt-fit td{white-space:normal;vertical-align:top}
 .pt .pt-fit th{vertical-align:bottom}
-@media (max-width:520px){.pt .pt-fit th,.pt .pt-fit td{padding-left:4px;padding-right:4px}}
+@media (max-width:520px){.pt .pt-fit th,.pt .pt-fit td{padding-left:4px;padding-right:4px}.pt .pt-tight th,.pt .pt-tight td{font-size:12px;padding-left:2px;padding-right:2px}}
 .pt-big{font-family:var(--font-anthropic-serif);font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 8px}
 .pt-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
 .pt-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 4px}
@@ -48,14 +48,25 @@
     <p class="pt-sub">The retirement plan budgets <span data-draw="p30plan">—</span> in today's dollars for a used 911 bought in July 2030. It can be a base Carrera or a Carrera S from any model year between 2022 and 2026, and the choice comes down to price.</p>
     <p class="pt-lede">Number of these cars listed for sale at <span data-draw="p30plan">—</span> or less: <b data-draw="l30n" data-source="list2030n" data-field="n" data-row="0">—</b>. Carrera S cars among them: <b data-draw="l30s" data-source="list2030n" data-field="s" data-row="0">—</b>.</p>
     <h3 class="pt-h3" id="plan2030-forsale">Cars for sale at <span data-draw="p30plan">—</span> or less, confirmed available with no accidents reported</h3>
-    <p class="pt-sub">Cheapest first, at the seller's asking price. Coupes and Cabriolets both count, and Targas are left out. Click a car to open its listing.</p>
+    <p class="pt-sub">Cheapest first, at the seller's asking price. Some prices include the dealer's fees and others leave them out, so ask for the full amount. Coupes and Cabriolets both count, and Targas are left out. Click a car to open its listing.</p>
     <ul class="pt-list" data-draw="l30ok" data-source="list2030"></ul>
     <h3 class="pt-h3" id="plan2030-unconfirmed">Cars listed at <span data-draw="p30plan">—</span> or less that still need checking</h3>
     <p class="pt-sub">Cheapest first. Each line says what has not been confirmed yet. Cars with a reported or suspected accident are left out.</p>
     <ul class="pt-list" data-draw="l30un" data-source="list2030"></ul>
+    <h3 class="pt-h3" id="plan2030-forecast">Estimated price of each car in July 2030</h3>
+    <p class="pt-lede">Cars with a best guess of <span data-draw="p30plan">—</span> or less: <b data-draw="f30n" data-source="forecast2030">—</b>.</p>
+    <p class="pt-sub">These are estimates in today's dollars, not prices anyone has paid. The cheapest comes first.</p>
+    <div class="pt-scroll">
+      <table class="pt-fit pt-tight" data-source="forecast2030" data-row-key="key">
+        <thead><tr><th data-field="label">Car</th><th class="num" data-field="est">Best guess</th><th class="num" data-field="low">Likely range</th><th data-field="fit">Fits the budget?</th><th data-field="conf">How sure</th></tr></thead>
+        <tbody data-draw="f30table"></tbody>
+      </table>
+    </div>
+    <p class="pt-sub" style="margin-top:12px"><b>How it is worked out.</b> In July 2030 a 2026 car will be 4 years old and a 2022 car will be 8. For each one, the estimate looks at unmodified coupes of the same trim that were already that old, give or take a year, when they sold at auction in the last 24 months. It raises or lowers each sale price by how much more or less the newer design cost when new, after inflation. The 2025 and 2026 cars cost about 8% more than the earlier design as a Carrera and about 11% more as a Carrera S. The best guess is the middle result, and the likely range covers the middle half of them. "Yes" means the whole likely range is within the budget, and "Probably" means the best guess is within it but the top of the range is not.</p>
+    <p class="pt-sub"><b>How far to trust it.</b> No estimate this far ahead rates better than medium confidence. Medium means at least 10 sales, including at least 3 of cars exactly the right age. Anything else is low, and a car with fewer than 3 sales at the right age says so. The range shows how much these cars differ from one another, and it does not allow for the whole used market rising or falling before 2030. Auction cars usually have low mileage, so a car with more miles should cost less, while a dealer usually asks more than an auction price.</p>
     <h3 class="pt-h3" id="plan2030-table">The middle auction price for each model year</h3>
-    <p class="pt-sub">The median is the middle price: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> therefore does not rule a car out, because cheaper ones can come up. The cars above are the ones listed within the budget today. The median tells you how good a price <span data-draw="p30plan">—</span> would be for that year.</p>
-    <p class="pt-sub">The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices, not a forecast for 2030, when every one of these cars will be older.</p>
+    <p class="pt-sub">The median is the middle price: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> therefore does not rule a car out, because cheaper ones can come up. The cars for sale listed above are within the budget today. The median tells you how good a price <span data-draw="p30plan">—</span> would be for that year.</p>
+    <p class="pt-sub">The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices. The estimates for 2030 are in the table above this one.</p>
     <div class="pt-scroll">
       <table class="pt-fit" data-source="plan2030" data-row-key="key">
         <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Median sale price</th><th class="num" data-field="n">Number of sales</th><th class="num" data-field="gap">Median compared with <span data-draw="p30plan">—</span></th></tr></thead>
@@ -66,7 +77,7 @@
     <p class="pt-sub">In the same order as the table, with the newest sale of each car first. Click a sale to open it.</p>
     <ul class="pt-list" data-draw="p30sales" data-source="plan2030"></ul>
     <h3 class="pt-h3">How fast the 911 loses value</h3>
-    <p class="pt-sub">Today's median auction price of the 2022 to 2024 cars by model year, with the number of sales in parentheses. This is the best preview of what a 2025 or 2026 car will have lost by 2030.</p>
+    <p class="pt-sub">Today's median auction price of the 2022 to 2024 cars by model year, with the number of sales in parentheses. The estimates for July 2030 above also use sales of older cars.</p>
     <div class="pt-scroll">
       <table class="pt-fit" data-source="dep2030" data-row-key="key">
         <thead><tr><th data-field="year">Model year</th><th class="num" data-field="age">Age</th><th class="num" data-field="carrera">Carrera</th><th class="num" data-field="s">Carrera S</th></tr></thead>
@@ -229,6 +240,37 @@
     })).sort((a, b) => d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9) || d3.ascending(a.label, b.label))
   });
 
+  // Base price when new, before options and delivery (iSeeCars, CarBuzz, Cars.com, PCA, Edmunds; checked Jan 1, 2027), and average US consumer price index by year.
+  // The design groups share an average new price, so a mid-design price rise doesn't make one model year look far dearer than the next.
+  const NEW_PRICE = {
+    'Carrera': {2017: 89400, 2018: 91100, 2019: 91100, 2020: 97400, 2021: 99200, 2022: 101200, 2023: 106100, 2024: 114400, 2025: 120100, 2026: 135500},
+    'Carrera S': {2017: 103400, 2018: 105100, 2019: 105100, 2020: 113300, 2021: 115100, 2022: 117100, 2023: 123000, 2024: 131300, 2025: 146400, 2026: 156200}
+  };
+  const CPI = {2017: 245.12, 2018: 251.107, 2019: 255.657, 2020: 258.811, 2021: 270.97, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943, 2026: 333.067};
+  const DESIGN = [[2017, 2018, 2019], [2020, 2021, 2022, 2023, 2024], [2025, 2026]];
+  const newCost = (trim, year) => d3.mean(DESIGN.find((g) => g.includes(year)), (y) => NEW_PRICE[trim][y] / CPI[y]);
+  const BUY = 2030.5;
+
+  dash.calc('forecast2030', {
+    title: 'Estimated price of each car in July 2030',
+    description: 'Estimate in today\'s dollars for a base Carrera and Carrera S of each model year from 2022 to 2026 in July 2030. Uses unmodified coupes of the same trim sold at auction in the last 24 months at the age the car will be in July 2030, give or take a model year, adjusted for how much the newer design cost when new after inflation. Best guess is the median and the range is the middle half of the results.',
+    inputs: ['sales'],
+    fn: (sales) => {
+      const from = new Date(); from.setUTCMonth(from.getUTCMonth() - 24);
+      const sold = sales.filter((r) => /^911/.test(r.family) && NEW_PRICE[r.trim] && NEW_PRICE[r.trim][+r.model_year] && r.outcome === 'sold' && +r.price > 0 && !/modified|cabriolet|targa/i.test(r.notes || '') && !/cabriolet|targa|wp0[bc]/i.test(r.url || ''))
+        .map((r) => ({trim: r.trim, my: +r.model_year, p: +r.price, d: parse(r.date)})).filter((r) => r.d && r.d >= from);
+      const when = (d) => d.getUTCFullYear() + (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 31557600000;
+      const k = (v) => Math.round(v / 1000) * 1000;
+      return ['Carrera', 'Carrera S'].flatMap((trim) => [2022, 2023, 2024, 2025, 2026].map((year) => {
+        const use = sold.filter((r) => r.trim === trim).map((r) => ({...r, off: Math.abs(Math.round(year - (BUY - when(r.d))) - r.my), v: r.p * newCost(trim, year) / newCost(trim, r.my)})).filter((r) => r.off <= 1);
+        const v = use.map((r) => r.v).sort(d3.ascending), n = v.length, same = use.filter((r) => r.off === 0).length;
+        const est = n ? k(d3.median(v)) : null, low = n ? k(d3.quantile(v, 0.25)) : null, high = n ? k(d3.quantile(v, 0.75)) : null;
+        const fit = !n ? null : high <= PLAN ? 'Yes' : est <= PLAN ? 'Probably' : low <= PLAN ? 'Probably not' : 'No';
+        return {key: trim + ' ' + year, label: year + ' ' + trim.replace(' ', '\u00a0'), age: 2030 - year, est, low, high, n, same, fit, conf: n >= 10 && same >= 3 ? 'Medium' : 'Low'};
+      })).sort((a, b) => d3.ascending(a.est ?? 1e9, b.est ?? 1e9) || d3.ascending(a.label, b.label));
+    }
+  });
+
   dash.calc('list2030', {
     title: 'Cars for sale within the 2030 budget',
     description: 'Every base Carrera and Carrera S of model year 2022 to 2026 listed for sale at $125,000 or less. Coupes and Cabriolets count. Targas, sold cars and cars with a reported or suspected accident are left out.',
@@ -349,6 +391,23 @@
       add(r.median == null ? 'No sales' : fmt(r.median), 'num').style.fontWeight = '600';
       add(r.n + ' in ' + r.win + ' months' + (r.n && r.n < 3 ? ' (thin)' : ''), 'num');
       add(r.gap ?? '—', 'num' + (r.vs != null && r.vs <= 0 ? ' good' : ''));
+      el.append(tr);
+    }
+  });
+  dash.draw('f30n', (el) => { const d = dash.data('forecast2030'); el.textContent = d.status === 'ok' && d.data.length ? d.data.filter((r) => r.est != null && r.est <= PLAN).length + ' of ' + d.data.length : '—'; });
+  dash.draw('f30table', (el) => {
+    const d = dash.data('forecast2030');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
+      add(r.label);
+      add(r.est == null ? 'No sales' : fmt(r.est), 'num').style.fontWeight = '600';
+      add(r.est == null ? '—' : fmt(r.low) + ' to ' + fmt(r.high), 'num');
+      add(r.fit ?? '—', r.est != null && r.est <= PLAN ? 'good' : '');
+      add(r.conf + ', ' + r.n + (r.n === 1 ? ' sale' : ' sales') + (r.same < 3 ? ' (only ' + r.same + ' of the right age)' : ''));
       el.append(tr);
     }
   });
