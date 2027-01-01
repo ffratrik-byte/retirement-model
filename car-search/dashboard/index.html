@@ -159,7 +159,8 @@
   </section>
 
   <section id="credits">
-    <p class="pt-small">Each photo comes from that car's own listing and belongs to the seller named on it. Where a seller shows no photo, the card has a drawing in the car's color, and it says so.</p>
+    <p class="pt-small">Most photos come from the car's own listing and belong to the seller named on them. When a listing shows no photo, the card has a real photo of a similar car in the same color, and the picture says that it is an example. If there is no free photo like that, the card has no picture.</p>
+    <ul class="pt-small" data-draw="egcredits" data-source="photos"></ul>
   </section>
 </div>
 
@@ -378,35 +379,26 @@
   };
   const PAINT = [[/silver/, '#b9bec3'], [/chalk|crayon/, '#d3cfc4'], [/agate|gr[ae]y/, '#6c7075'], [/bordeaux/, '#5d1a24'], [/red|carmine/, '#c0101f'], [/black/, '#23211f'], [/white/, '#f4f2ee'], [/gentian/, '#233a8c'], [/blue/, '#1f7bd0'], [/green/, '#4b5a46'], [/yellow/, '#e8c21a'], [/orange/, '#d9601a'], [/brown/, '#5b4334']];
   const paint = (c) => { const m = PAINT.find(([re]) => re.test((c || '').toLowerCase().split(',').pop())); return m ? m[1] : '#a59a93'; };
-  const SVG = 'http://www.w3.org/2000/svg';
-  const shape = (tag, attrs) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const standIn = (color) => {
-    const s = shape('svg', {viewBox: '0 0 640 370', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid slice'});
-    s.append(
-      shape('ellipse', {cx: 328, cy: 262, rx: 280, ry: 14, fill: 'rgba(0,0,0,.2)'}),
-      shape('path', {d: 'M62 226C62 200 92 188 150 180C196 174 216 168 238 156C284 128 330 116 390 117C452 119 508 146 556 180C582 190 592 206 590 228L584 240H62Z', fill: paint(color), stroke: '#3a322e', 'stroke-width': 3}),
-      shape('path', {d: 'M254 164C294 138 334 129 388 130C428 131 462 144 494 168C414 172 334 172 254 164Z', fill: '#2c2f33'}),
-      shape('path', {d: 'M366 130L372 170', stroke: paint(color), 'stroke-width': 7}),
-      ...[166, 486].flatMap((x) => [shape('circle', {cx: x, cy: 232, r: 39, fill: '#1d1b1a'}), shape('circle', {cx: x, cy: 232, r: 23, fill: '#a9adb0'}), shape('circle', {cx: x, cy: 232, r: 6, fill: '#1d1b1a'})]));
-    return s;
-  };
-  const NO_PHOTO = 'Drawing only, no photo yet';
+  // A card shows the car's own photo, or a real photo of a similar car that is labeled as an example, or no picture. Never a drawing.
+  const exampleCredit = (p) => 'Photo: ' + [p.credit, p.license].filter(Boolean).join(', ');
   const shot = (r, name, small, eager) => {
-    const box = make('span', 'pt-shot'), p = photoOf(r), note = make('span', 'pt-note');
-    box.append(standIn(r.ext_color));
-    const drawn = () => { note.textContent = small ? 'Drawing' : NO_PHOTO; };
-    if (p) {
-      const img = make('img');
-      img.alt = 'Photo of this ' + name + (r.ext_color ? ' in ' + r.ext_color : '') + ', from its listing';
-      img.decoding = 'async';
-      img.loading = eager ? 'eager' : 'lazy';
-      img.addEventListener('error', () => { img.remove(); drawn(); note.hidden = false; });
-      img.src = p.img;
-      box.append(img);
+    const p = photoOf(r);
+    if (!p) return null;
+    const box = make('span', 'pt-shot'), img = make('img'), note = make('span', 'pt-note');
+    img.alt = p.example ? 'Example photo of ' + (p.shows || 'a similar car') + ', not the car for sale' : 'Photo of this ' + name + (r.ext_color ? ' in ' + r.ext_color : '') + ', from its listing';
+    img.decoding = 'async';
+    img.loading = eager ? 'eager' : 'lazy';
+    img.addEventListener('error', () => box.remove());
+    img.src = p.img;
+    if (p.example) {
+      note.classList.add('pt-eg');
+      note.append(make('b', '', 'Example photo, not this car'));
+      if (!small) note.append(make('span', '', exampleCredit(p)));
+    } else {
       note.textContent = 'Photo: ' + (p.credit || 'the seller');
       note.hidden = !!small;
-    } else drawn();
-    box.append(note);
+    }
+    box.append(img, note);
     return box;
   };
   const colorLine = (c, ...after) => {
@@ -449,6 +441,14 @@
     return make('li', '', head, body);
   };
 
+  // Credits for the example photos, each with a link to its source page and its license.
+  dash.draw('egcredits', (el) => {
+    const d = dash.data('photos');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const p of d.data.filter((q) => q.example)) el.append(make('li', '', 'Example photo of ' + (p.shows || 'a similar car') + ': ', link(p.title || 'source page', p.source_url), ' by ' + (p.credit || 'an unnamed photographer') + ', ', link(p.license || 'license', p.license_url), ', cropped.'));
+  });
+
   dash.draw('p30plan', (el) => { el.textContent = fmt(PLAN); });
   for (const [name, field] of [['l30n', 'n'], ['l30s', 's']]) {
     dash.draw(name, (el) => { const d = dash.data('list2030n'); el.textContent = d.status === 'ok' && d.data.length ? String(d.data[0][field]) : '—'; });
@@ -468,7 +468,7 @@
     const r = d[0], name = nameOf(r);
     const p = make('div', 'pt-body', make('p', 'pt-kicker', 'Best price compared with its target, within your budget today'), make('p', 'pt-name', link(name, r.url)), price(r, 'pick2030'));
     p.append(vsTarget(r), colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', 'The target is the median auction price of the ' + basis(r.tbasis) + '. A low price can have a reason, so read the full history report and ask how long the car has been for sale.'));
-    el.append(shot(r, name, false, true), p);
+    el.append(...[shot(r, name, false, true), p].filter(Boolean));
   });
 
   const l30 = (el, confirmed, none, build) => {

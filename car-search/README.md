@@ -22,5 +22,5 @@ Recommendations and the dashboard's deals table show only rows that are `availab
 ## Price tracker
 
 - `sales.csv` – dated auction results (sold prices and unsold high bids) for 911 992.1, 992.2, 991.2 and 718 GTS 4.0 since Jan 2023, one row per auction, deduplicated across venues. Bring a Trailer directly; Cars & Bids, PCARMARKET and others via classic.com (its free tier only reaches back 12 months, so older non-BaT results are sparse). Source URLs per row.
-- `dashboard/index.html`, with `style.css` and `fonts.css` – page source for the Porsche Price Tracker dashboard (https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst). The dashboard reads `sales.csv` and `listings.csv` as uploaded files (datasets `sales` and `listings`), and one photo per car from the dataset `photos` (see HANDOFF.md).
+- `dashboard/index.html`, with `style.css` and `fonts.css` – page source for the Porsche Price Tracker dashboard (https://claude.ai/artifact/1V3WAF2M3TKW6KmsPGmnst). The dashboard reads `sales.csv` and `listings.csv` as uploaded files (datasets `sales` and `listings`), and one photo per car from the dataset `photos`: the car's own photo, or a labeled example photo of a similar car, never a drawing (see HANDOFF.md).
 - A monthly routine appends new sales, rechecks listings, re-uploads both files and reports the best clean deals.

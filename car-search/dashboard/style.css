@@ -29,8 +29,9 @@ background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-
 
 .pt-shot{position:relative;display:block;aspect-ratio:640/370;background:var(--wash);overflow:hidden}
 .pt-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pt-shot svg{position:absolute;inset:0;width:100%;height:100%}
 .pt-note{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 8px;border-radius:4px;background:rgba(20,13,10,.72);color:#fff;font-size:12px;line-height:1.35}
+.pt-eg b,.pt-eg span{display:block}
+.pt-eg b{font-size:13.5px}
 
 .pt-pick{background:var(--card);border-radius:10px;overflow:hidden;position:relative}
 .pt-body{padding:14px 16px 16px}
@@ -64,6 +65,8 @@ background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-
 .pt-head>div{flex:1 1 0;min-width:0}
 .pt-head .pt-shot{flex:0 0 138px;width:138px;border-radius:6px}
 .pt-head .pt-note{right:4px;bottom:4px;font-size:11px;padding:1px 6px}
+.pt-head .pt-eg{left:0;right:0;bottom:0;max-width:none;padding:2px 4px;border-radius:0;text-align:center;background:rgba(20,13,10,.82)}
+.pt-head .pt-eg b{font-size:11px}
 .pt-rows .pt-body{padding:9px 14px 13px}
 .pt-rows .pt-name{font-size:16.5px}
 .pt-rows .pt-price{font-size:22px;margin:2px 0 0}
