@@ -1,167 +1,165 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
-<style>
-.pt{display:grid;gap:var(--cds-gap-lg)}
-.pt-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
-.pt-lede{font-size:17px;max-width:62ch;margin:0;color:var(--color-fg)}
-.pt-lede b{font-weight:600;white-space:nowrap}
-.pt-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.pt-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
-.pt-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 12px}
-.pt-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
-.pt-bar label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.pt-fig{position:relative;min-height:380px}
-.pt-fig svg{display:block;width:100%}
-.pt-fig .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
-.pt-fig .domain{stroke:var(--cds-chart-axis)}
-.pt-fig .tick line{stroke:var(--cds-chart-grid)}
-.pt-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.4;max-width:240px;z-index:2}
-.pt-tip span{color:var(--cds-text-secondary)}
-.pt-key{display:flex;flex-wrap:wrap;gap:16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px}
-.pt-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.pt-key i.line{width:18px;height:2px;border-radius:0;vertical-align:3px}
-.pt-scroll{overflow-x:auto}
-.pt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-.pt th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.pt td{padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.pt td.num,.pt th.num{text-align:right}
-.pt .good{color:var(--color-ok)}
-.pt .bad{color:var(--color-bad)}
-.pt-empty{color:var(--color-fg-muted);font-size:14px;margin:8px 0 0}
-.pt .pt-fit th,.pt .pt-fit td{white-space:normal;vertical-align:top}
-.pt .pt-fit th{vertical-align:bottom}
-@media (max-width:520px){.pt .pt-fit th,.pt .pt-fit td{padding-left:4px;padding-right:4px}.pt .pt-tight th,.pt .pt-tight td{font-size:12px;padding-left:2px;padding-right:2px}}
-.pt-big{font-family:var(--font-anthropic-serif);font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 8px}
-.pt-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
-.pt-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 4px}
-.pt-link{color:var(--color-accent, #2563eb);text-decoration:underline;text-underline-offset:2px}
-</style>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 
 <div class="pt">
-  <header class="pt-head" id="top">
-    <h1>Porsche Price Tracker</h1>
-    <p class="pt-lede">Realistic target for a <b data-draw="selname">—</b>: <b data-draw="target">—</b>, the median of <b data-draw="tcount">—</b> auction sales in the last <span data-draw="twin">—</span>. The middle half sold between <b data-draw="tlow">—</b> and <b data-draw="thigh">—</b>.</p>
+  <header class="pt-hero" id="top">
+    <div class="pt-herogrid">
+      <div>
+        <h1><span data-draw="l30n" data-source="list2030n" data-field="n" data-row="0">—</span> used Porsche 911s are for sale within your <span data-draw="p30plan">—</span> budget today</h1>
+        <p class="pt-lede">In July 2030, when you plan to buy, the same budget in today's dollars should cover <b data-draw="f30n" data-source="forecast2030">—</b> model years and trims tracked here. Each one is a base Carrera or a Carrera S from 2022 to 2026.</p>
+        <p class="pt-soft">The cars for sale were last checked on <span data-draw="l30when" data-source="list2030">—</span>.</p>
+        <nav class="pt-links" aria-label="Sections of this page">
+          <a class="pt-solid" href="#plan2030-forsale">See the cars for sale</a>
+          <a href="#plan2030-forecast">Prices expected in July 2030</a>
+          <a href="#deals">Best deals</a>
+          <a href="#gts2025">2025 GTS 4.0</a>
+          <a href="#targets">Target prices</a>
+          <a href="#history">Past sales</a>
+          <a href="https://claude.ai/artifact/AkWFR1QBzz5n1aDbkZqMxt">Best car at each of four prices</a>
+        </nav>
+      </div>
+      <div class="pt-pick" id="best" data-draw="pick" data-source="pick2030 photos"></div>
+    </div>
   </header>
 
-  <section class="pt-card" id="plan2030">
-    <h2>The 2030 car</h2>
-    <p class="pt-sub">The retirement plan budgets <span data-draw="p30plan">—</span> in today's dollars for a used 911 bought in July 2030. It can be a base Carrera or a Carrera S from any model year between 2022 and 2026, and the choice comes down to price.</p>
-    <p class="pt-lede">Number of these cars listed for sale at <span data-draw="p30plan">—</span> or less: <b data-draw="l30n" data-source="list2030n" data-field="n" data-row="0">—</b>. Carrera S cars among them: <b data-draw="l30s" data-source="list2030n" data-field="s" data-row="0">—</b>.</p>
-    <h3 class="pt-h3" id="plan2030-forsale">Cars for sale at <span data-draw="p30plan">—</span> or less, confirmed available with no accidents reported</h3>
-    <p class="pt-sub">Cheapest first, at the seller's asking price. Some prices include the dealer's fees and others leave them out, so ask for the full amount. Coupes and Cabriolets both count, and Targas are left out. Click a car to open its listing.</p>
-    <ul class="pt-list" data-draw="l30ok" data-source="list2030"></ul>
-    <h3 class="pt-h3" id="plan2030-unconfirmed">Cars listed at <span data-draw="p30plan">—</span> or less that still need checking</h3>
-    <p class="pt-sub">Cheapest first. Each line says what has not been confirmed yet. Cars with a reported or suspected accident are left out.</p>
-    <ul class="pt-list" data-draw="l30un" data-source="list2030"></ul>
-    <h3 class="pt-h3" id="plan2030-forecast">Estimated price of each car in July 2030</h3>
-    <p class="pt-lede">Cars with a best guess of <span data-draw="p30plan">—</span> or less: <b data-draw="f30n" data-source="forecast2030">—</b>.</p>
-    <p class="pt-sub">These are estimates in today's dollars, not prices anyone has paid. The cheapest comes first.</p>
-    <div class="pt-scroll">
-      <table class="pt-fit pt-tight" data-source="forecast2030" data-row-key="key">
-        <thead><tr><th data-field="label">Car</th><th class="num" data-field="est">Best guess</th><th class="num" data-field="low">Likely range</th><th data-field="fit">Fits the budget?</th><th data-field="conf">How sure</th></tr></thead>
-        <tbody data-draw="f30table"></tbody>
-      </table>
-    </div>
-    <p class="pt-sub" style="margin-top:12px"><b>How it is worked out.</b> In July 2030 a 2026 car will be 4 years old and a 2022 car will be 8. For each one, the estimate looks at unmodified coupes of the same trim that were already that old when they sold at auction in the last 12 months. Where fewer than three cars of exactly that age sold, it also counts cars one model year older or newer. Cabriolets are left out because they can sell for more. It raises or lowers each sale price by how much more or less the newer design cost when new, after inflation. The 2025 and 2026 cars cost about 8% more than the earlier design as a Carrera and about 11% more as a Carrera S. The best guess is the middle result. The likely range covers the middle half of the sales within one model year of the right age. "Yes" means the whole likely range is within the budget, and "Probably" means the best guess is within it but the top of the range is not.</p>
-    <p class="pt-sub"><b>How far to trust it.</b> No estimate this far ahead rates better than medium confidence. Medium means at least 10 sales within one model year of the right age, including at least 3 at exactly the right age. Anything else is low, and a car with fewer than 3 sales at the right age says so. The range shows how much these cars differ from one another, and it does not allow for the whole used market rising or falling before 2030. Auction cars usually have low mileage, so a car with more miles should cost less, while a dealer usually asks more than an auction price.</p>
-    <h3 class="pt-h3" id="plan2030-table">The middle auction price for each model year</h3>
-    <p class="pt-sub">The median is the middle price: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> therefore does not rule a car out, because cheaper ones can come up. The cars for sale listed above are within the budget today. The median tells you how good a price <span data-draw="p30plan">—</span> would be for that year.</p>
-    <p class="pt-sub">The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices. The estimates for 2030 are in the table above this one.</p>
-    <div class="pt-scroll">
-      <table class="pt-fit" data-source="plan2030" data-row-key="key">
-        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Median sale price</th><th class="num" data-field="n">Number of sales</th><th class="num" data-field="gap">Median compared with <span data-draw="p30plan">—</span></th></tr></thead>
-        <tbody data-draw="p30table"></tbody>
-      </table>
-    </div>
-    <h3 class="pt-h3" id="plan2030-sales">The sales behind each median</h3>
-    <p class="pt-sub">In the same order as the table, with the newest sale of each car first. Click a sale to open it.</p>
-    <ul class="pt-list" data-draw="p30sales" data-source="plan2030"></ul>
-    <h3 class="pt-h3">How fast the 911 loses value</h3>
-    <p class="pt-sub">Today's median auction price of the 2022 to 2024 cars by model year, with the number of sales in parentheses. The estimates for July 2030 above also use sales of older cars.</p>
-    <div class="pt-scroll">
-      <table class="pt-fit" data-source="dep2030" data-row-key="key">
-        <thead><tr><th data-field="year">Model year</th><th class="num" data-field="age">Age</th><th class="num" data-field="carrera">Carrera</th><th class="num" data-field="s">Carrera S</th></tr></thead>
-        <tbody data-draw="deptable"></tbody>
-      </table>
+  <section class="pt-slab" id="glance">
+    <div>
+      <p><strong data-draw="l30s" data-source="list2030n" data-field="s" data-row="0">—</strong>of the cars within the budget today are a Carrera S. The rest are base Carreras.</p>
+      <p><strong data-draw="l30low" data-source="list2030">—</strong>is the lowest price today for a car that is confirmed available with no accidents reported.</p>
+      <p><strong data-draw="f30best" data-source="forecast2030">—</strong>is the lowest best guess for July 2030, for a <span data-draw="f30bestcar">—</span>.</p>
     </div>
   </section>
 
-  <section class="pt-card" id="gts2025" data-embeddable>
-    <h2>2025 718 GTS 4.0 (last gas 718)</h2>
-    <p class="pt-sub">Porsche ended gas 718 production in October 2025, so the 2025 Cayman GTS 4.0 and Boxster GTS 4.0 are the last six-cylinder 718s. Sales below are unmodified 2025 cars sold at auction in the last 12 months; unsold high bids are left out. Click a sale or a car to open it.</p>
-    <h3 class="pt-h3" id="gts2025-sales">Auction sales in the last 12 months</h3>
-    <ul class="pt-list" data-draw="g25stats" data-source="gts25sales"></ul>
-    <h3 class="pt-h3">Each sale, newest first</h3>
-    <ul class="pt-list" data-draw="g25sales" data-source="gts25sales"></ul>
-    <h3 class="pt-h3" id="gts2025-forsale">For sale now at $140,000 or less</h3>
-    <p class="pt-sub">Confirmed available 2025 Cayman and Boxster GTS 4.0 cars. Silver, gray and red come first and are marked ★.</p>
-    <ul class="pt-list" data-draw="g25list" data-source="gts25list"></ul>
-    <h3 class="pt-h3" id="gts2025-estimate">Price estimate</h3>
-    <p class="pt-sub">This is Claude's estimate, not a sale or a listing. It is updated with each monthly run.</p>
-    <p data-draw="g25est" data-source="gts25est" data-field="text" data-row="0">—</p>
+  <section id="plan2030">
+    <h2 id="plan2030-forsale">These cars cost <span data-draw="p30plan">—</span> or less today</h2>
+    <div class="pt-read">
+      <p>The retirement plan budgets <span data-draw="p30plan">—</span> in today's dollars for a used 911 bought in July 2030. It can be a base Carrera or a Carrera S from any model year between 2022 and 2026, and the choice comes down to price.</p>
+      <p>Every car here is confirmed available with no accidents reported. The cheapest comes first, at the seller's asking price. Some prices include the dealer's fees and others leave them out, so ask for the full amount. Coupes and Cabriolets both count, and Targas are left out. Tap a car to open its listing. A color you prefer, which means silver, gray or red, is marked.</p>
+    </div>
+    <ul class="pt-cards pt-short" id="list-ok" data-draw="l30ok" data-source="list2030 photos"></ul>
+    <button class="pt-more" type="button" data-list="list-ok" aria-expanded="false" hidden><span>Show all <span data-draw="nok">—</span> cars</span><span hidden>Show only the first few cars</span></button>
+
+    <h3 id="plan2030-unconfirmed">Cars at <span data-draw="p30plan">—</span> or less that still need checking</h3>
+    <p class="pt-read pt-soft">The cheapest comes first, and each car says what has not been confirmed yet. Cars with a reported or suspected accident are left out.</p>
+    <ul class="pt-rows pt-short" id="list-un" data-draw="l30un" data-source="list2030 photos"></ul>
+    <button class="pt-more" type="button" data-list="list-un" aria-expanded="false" hidden><span>Show all <span data-draw="nun">—</span> cars</span><span hidden>Show only the first few cars</span></button>
   </section>
 
-  <section class="pt-card" id="history">
-    <h2>Sale prices over time</h2>
-    <p class="pt-sub">2022-or-newer cars only. Each dot is one auction result (hover for its model year, click to open it); the line is the median of the trailing six months. Hollow dots were high bids that didn't meet reserve.</p>
-    <div class="pt-bar">
-      <label for="trimSel">Model and trim</label>
-      <select class="dash-select" id="trimSel" aria-label="Model and trim">
-        <option value="718 982|Boxster GTS 4.0">2022+ 718 Boxster GTS 4.0</option>
-        <option value="718 982|Cayman GTS 4.0">2022+ 718 Cayman GTS 4.0</option>
-        <option value="911 992.1|Carrera" selected>2022–24 911 Carrera</option>
-        <option value="911 992.2|Carrera">2025+ 911 Carrera</option>
-        <option value="911 992.1|Carrera 4">2022–24 911 Carrera 4</option>
-        <option value="911 992.1|Carrera T">2023–24 911 Carrera T</option>
-        <option value="911 992.2|Carrera T">2025+ 911 Carrera T</option>
-        <option value="911 992.1|Carrera S">2022–24 911 Carrera S</option>
-        <option value="911 992.2|Carrera S">2025+ 911 Carrera S</option>
-        <option value="911 992.1|Carrera 4S">2022–24 911 Carrera 4S</option>
-        <option value="911 992.2|Carrera 4S">2025+ 911 Carrera 4S</option>
+  <section id="plan2030-forecast">
+    <h2><span data-draw="f30n" data-source="forecast2030">—</span> of these cars should cost <span data-draw="p30plan">—</span> or less in July 2030</h2>
+    <p class="pt-read">These are estimates in today's dollars, not prices anyone has paid. The cheapest comes first.</p>
+    <div class="pt-key"><span><i class="pt-k2"></i>Best guess</span><span><i class="pt-k1"></i>Likely range</span><span><i class="pt-k3"></i>Your budget of <span data-draw="p30plan">—</span></span></div>
+    <ul class="pt-bars" data-draw="f30bars" data-source="forecast2030"></ul>
+    <details>
+      <summary>How these estimates are worked out</summary>
+      <p>In July 2030 a 2026 car will be 4 years old and a 2022 car will be 8. For each one, the estimate looks at unmodified coupes of the same trim that were already that old when they sold at auction in the last 12 months. Where fewer than three cars of exactly that age sold, it also counts cars one model year older or newer. Cabriolets are left out because they can sell for more.</p>
+      <p>The estimate then raises or lowers each sale price by how much more or less the newer design cost when new, after inflation. The 2025 and 2026 cars cost about 8% more than the earlier design as a Carrera and about 11% more as a Carrera S. The best guess is the middle result. The likely range covers the middle half of the sales within one model year of the right age.</p>
+    </details>
+    <details>
+      <summary>How far to trust these estimates</summary>
+      <p>No estimate this far ahead rates better than medium confidence. Medium means at least 10 sales within one model year of the right age, including at least 3 at exactly the right age. Anything else is low, and a car with fewer than 3 sales at the right age says so.</p>
+      <p>The range shows how much these cars differ from one another, and it does not allow for the whole used market rising or falling before 2030. Auction cars usually have low mileage, so a car with more miles should cost less, while a dealer usually asks more than an auction price.</p>
+    </details>
+  </section>
+
+  <section id="plan2030-table">
+    <h2>How today's auction prices for each model year compare with the budget</h2>
+    <div class="pt-read">
+      <p>Each price is the median, which is the middle one: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> does not rule a car out, because cheaper ones can come up, as the cars for sale above show.</p>
+    </div>
+    <div class="pt-key"><span><i class="pt-k4"></i>Under the budget</span><span><i class="pt-k5"></i>Over the budget</span><span><i class="pt-k3"></i>Your budget of <span data-draw="p30plan">—</span></span></div>
+    <ul class="pt-bars" data-draw="p30bars" data-source="plan2030"></ul>
+    <details>
+      <summary>What these prices count</summary>
+      <p>The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices, not the estimates for 2030.</p>
+    </details>
+    <details id="plan2030-sales">
+      <summary>See the sales behind each median</summary>
+      <p class="pt-soft">The model years come in the same order as above, with the newest sale of each first. Tap a sale to open it.</p>
+      <ul class="pt-sales" data-draw="p30sales" data-source="plan2030"></ul>
+    </details>
+
+    <h3 id="plan2030-age">How fast the 911 loses value</h3>
+    <p class="pt-read pt-soft">This is today's median auction price of the 2022 to 2024 cars, with the number of sales under each price. The estimates for July 2030 also use sales of older cars.</p>
+    <table data-source="dep2030" data-row-key="key">
+      <thead><tr><th data-field="year">Model year</th><th data-field="age">Age today</th><th data-field="carrera">Carrera</th><th data-field="s">Carrera S</th></tr></thead>
+      <tbody data-draw="deptable"></tbody>
+    </table>
+  </section>
+
+  <section id="deals">
+    <h2>The best deals today across every model tracked</h2>
+    <p class="pt-read">These are 911s and 718 GTS 4.0 cars from 2022 or newer at $140,000 or less, confirmed available with no accidents reported. A target is the median auction price for the same model and year, and the car priced furthest below its target comes first. Where cars are within about $5,000 of each other, silver comes first, then gray, then red. Each car shows the date it was last checked. Tap a car to open its listing.</p>
+    <ul class="pt-rows pt-short" id="list-deals" data-draw="dlist" data-source="deals photos"></ul>
+    <button class="pt-more" type="button" data-list="list-deals" aria-expanded="false" hidden><span>Show all <span data-draw="ndeals">—</span> cars</span><span hidden>Show only the first few cars</span></button>
+
+    <h3 id="unchecked">Cars for sale whose accident history has not been checked</h3>
+    <p class="pt-read pt-soft">These cars are confirmed available at $140,000 or less, but no accident report has been seen yet, so none of them counts as a deal until one is.</p>
+    <ul class="pt-rows pt-short" id="list-unchecked" data-draw="ulist" data-source="unchecked photos"></ul>
+    <button class="pt-more" type="button" data-list="list-unchecked" aria-expanded="false" hidden><span>Show all <span data-draw="nunchecked">—</span> cars</span><span hidden>Show only the first few cars</span></button>
+  </section>
+
+  <section id="gts2025" data-embeddable>
+    <h2>The 2025 718 GTS 4.0 is the last 718 with a gas engine</h2>
+    <p class="pt-read">Porsche ended gas 718 production in October 2025, so the 2025 Cayman GTS 4.0 and Boxster GTS 4.0 are the last six-cylinder 718s.</p>
+    <h3 id="gts2025-sales">What they sold for at auction in the last 12 months</h3>
+    <div class="pt-tiles" data-draw="g25stats" data-source="gts25sales"></div>
+    <details>
+      <summary>See each sale, newest first</summary>
+      <p class="pt-soft">These are unmodified 2025 cars. High bids that did not sell are left out. Tap a sale to open it.</p>
+      <ul class="pt-sales" data-draw="g25sales" data-source="gts25sales"></ul>
+    </details>
+    <h3 id="gts2025-forsale">2025 cars for sale now at $140,000 or less</h3>
+    <p class="pt-read pt-soft">These 2025 Cayman and Boxster GTS 4.0 cars are confirmed available. Silver, gray and red cars come first.</p>
+    <ul class="pt-cards" data-draw="g25list" data-source="gts25list photos"></ul>
+    <h3 id="gts2025-estimate">What they may cost in the future</h3>
+    <div class="pt-quote"><p data-draw="g25est" data-source="gts25est" data-field="text" data-row="0">—</p></div>
+    <p class="pt-small">This is Claude's estimate, not a sale or a listing. It is updated each month.</p>
+  </section>
+
+  <section id="targets">
+    <h2>What each model usually sells for at auction</h2>
+    <p class="pt-read">The large price is the target price for that model: the median of its auction sales. The band covers the middle half of the sales. Only cars from 2022 or newer count, and modified cars and high bids that did not sell are left out.</p>
+    <div class="pt-key"><span><i class="pt-k2"></i>Target price</span><span><i class="pt-k1"></i>Middle half of the sales</span></div>
+    <div class="pt-trims" data-draw="tcards" data-source="targets"></div>
+    <p class="pt-small">Each price uses sales from the last 12 months, or the last 24 months where fewer than three cars sold. A single model year with fewer than three sales is too thin to price on its own, so the best deals use the price for all years of that model instead.</p>
+  </section>
+
+  <section id="history">
+    <h2>How sale prices have moved over time</h2>
+    <div class="pt-pickrow">
+      <label for="trimSel">Choose a model</label>
+      <select class="dash-select" id="trimSel" aria-label="Choose a model">
+        <option value="911 992.1|Carrera" selected>911 Carrera, 2022 to 2024</option>
+        <option value="911 992.2|Carrera">911 Carrera, 2025 and newer</option>
+        <option value="911 992.1|Carrera S">911 Carrera S, 2022 to 2024</option>
+        <option value="911 992.2|Carrera S">911 Carrera S, 2025 and newer</option>
+        <option value="911 992.1|Carrera 4">911 Carrera 4, 2022 to 2024</option>
+        <option value="911 992.1|Carrera 4S">911 Carrera 4S, 2022 to 2024</option>
+        <option value="911 992.2|Carrera 4S">911 Carrera 4S, 2025 and newer</option>
+        <option value="911 992.1|Carrera T">911 Carrera T, 2023 to 2024</option>
+        <option value="911 992.2|Carrera T">911 Carrera T, 2025 and newer</option>
+        <option value="718 982|Cayman GTS 4.0">718 Cayman GTS 4.0, 2022 and newer</option>
+        <option value="718 982|Boxster GTS 4.0">718 Boxster GTS 4.0, 2022 and newer</option>
       </select>
     </div>
+    <p class="pt-lede" style="margin-top:14px">A realistic target for a <b data-draw="selname">—</b> is <b data-draw="target">—</b>. That is the median of <b data-draw="tcount">—</b> auction sales in the last <span data-draw="twin">—</span>. The middle half sold between <b data-draw="tlow">—</b> and <b data-draw="thigh">—</b>.</p>
     <div class="pt-fig" data-draw="chart" data-source="sales"></div>
-    <div class="pt-key"><span><i data-draw="kdot"></i>Sold</span><span><i data-draw="kopen"></i>Not sold (high bid)</span><span><i class="line" data-draw="kline"></i>6-month median</span></div>
-    <h3 class="pt-h3">Recent auction results</h3>
-    <p class="pt-sub">The trim picked above: its 12 most recent 2022-or-newer results, newest first, with color where known. Click one to open it.</p>
-    <ul class="pt-list" data-draw="hsales" data-source="sales"></ul>
-    <h3 class="pt-h3">Seen for sale, not yet confirmed</h3>
-    <p class="pt-sub">The trim picked above: 2022-or-newer listings at $140K or less that are not confirmed for this tracker yet. Most were found on classic.com and their accident history hasn't been checked. Others are listed only on Cars.com, which showed a bot check on the December 24, 2026 check, so they were not rechecked and may be gone. For research only; none of these is a deal yet. ★ marks silver, gray or red.</p>
-    <ul class="pt-list" data-draw="hseen" data-source="listings"></ul>
+    <div class="pt-key"><span><i class="pt-k2"></i>Sold</span><span><i class="pt-k6"></i>High bid that did not sell</span><span><i class="pt-k7"></i>Median of the last six months</span><span><i class="pt-k8"></i>Target price</span></div>
+    <p class="pt-small">Each dot is one auction result for a car from 2022 or newer. Tap a dot to open it.</p>
+    <h3>The 12 most recent auction results for this model</h3>
+    <ul class="pt-sales pt-short" id="list-hsales" data-draw="hsales" data-source="sales"></ul>
+    <button class="pt-more" type="button" data-list="list-hsales" aria-expanded="false" hidden><span>Show all <span data-draw="nhsales">—</span> results</span><span hidden>Show only the first few results</span></button>
+    <h3>Cars of this model seen for sale but not confirmed</h3>
+    <p class="pt-read pt-soft">These are listings at $140,000 or less that this tracker has not confirmed as still for sale with a clean history. They may be gone. Each one shows the date it was last checked.</p>
+    <ul class="pt-sales pt-short" id="list-hseen" data-draw="hseen" data-source="listings"></ul>
+    <button class="pt-more" type="button" data-list="list-hseen" aria-expanded="false" hidden><span>Show all <span data-draw="nhseen">—</span> cars</span><span hidden>Show only the first few cars</span></button>
   </section>
 
-  <section class="pt-card" id="targets">
-    <h2>Target prices by trim</h2>
-    <p class="pt-sub">2022-or-newer cars only (992.1 = 2022–24, 992.2 = 2025+). Each trim has an all-years row, then one row per model year. Auction sales in the last 12 months, or 24 months where fewer than three sold; excludes modified cars and unsold bids. A year with fewer than three sales is too thin to price on its own, so deals use the trim's all-years target instead.</p>
-    <div class="pt-scroll">
-      <table data-source="targets" data-row-key="key">
-        <thead><tr><th data-field="family">Model</th><th data-field="trim">Trim</th><th data-field="year">Year</th><th class="num" data-field="n">Sales</th><th class="num" data-field="p25">25th pct</th><th class="num" data-field="median">Median</th><th class="num" data-field="p75">75th pct</th><th data-field="window">Window</th><th data-field="last">Last sale</th></tr></thead>
-        <tbody data-draw="ttable"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="pt-card" id="deals">
-    <h2>Best current deals</h2>
-    <p class="pt-sub">2022-or-newer cars at $140K or less, confirmed available with no reported accident or flood history, ranked by price against the same model year's target; within about $5K, silver, then gray, then red come first (★). Click a car to open its listing. Hover a target to see which one was used. Last checked December 24, 2026: each car's own listing page, or its classic.com page where the dealer listing is on Cars.com, which showed a bot check and could not be read; cars listed only on Cars.com were left out.</p>
-    <div class="pt-scroll">
-      <table data-source="deals" data-row-key="id">
-        <thead><tr><th data-field="car">Car</th><th data-field="ext_color">Color</th><th class="num" data-field="miles">Miles</th><th class="num" data-field="price">Price</th><th class="num" data-field="target">Target</th><th class="num" data-field="vs">vs target</th><th data-field="seller">Seller</th><th data-field="url">Listing</th></tr></thead>
-        <tbody data-draw="dtable"></tbody>
-      </table>
-    </div>
-    <p class="pt-empty" id="dealsEmpty" hidden>No confirmed-available clean cars right now.</p>
-  </section>
-
-  <section class="pt-card" id="unchecked">
-    <h2>For sale, history not yet checked</h2>
-    <p class="pt-sub">Confirmed available at $140K or less, but no accident report seen yet, so not a deal until it is. ★ marks silver, gray or red.</p>
-    <div class="pt-scroll">
-      <table data-source="unchecked" data-row-key="id">
-        <thead><tr><th data-field="car">Car</th><th data-field="ext_color">Color</th><th class="num" data-field="miles">Miles</th><th class="num" data-field="price">Price</th><th class="num" data-field="vs">vs target</th><th data-field="seller">Seller</th></tr></thead>
-        <tbody data-draw="utable"></tbody>
-      </table>
-    </div>
+  <section id="credits">
+    <p class="pt-small">Each photo comes from that car's own listing and belongs to the seller named on it. Where a seller shows no photo, the card has a drawing in the car's color, and it says so.</p>
   </section>
 </div>
 
@@ -284,7 +282,7 @@
         const todo = [];
         if (!open) todo.push(/pending sale/i.test(r.status_source || '') ? 'a sale is pending' : 'not confirmed as still for sale');
         if (!clean) todo.push('accident history not checked');
-        return {id: r.id, year: +r.year, trim: r.trim, body, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', checked: r.last_checked || '', confirmed: open && clean, todo: todo.join(', ')};
+        return {id: r.id, year: +r.year, trim: r.trim, body, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', vin: r.vin || '', checked: r.last_checked || '', confirmed: open && clean, todo: todo.join(', ')};
       })
       .filter((r) => r.body !== 'Targa')
       .sort((a, b) => d3.descending(a.confirmed, b.confirmed) || d3.ascending(a.price, b.price))
@@ -318,149 +316,10 @@
           const target = tr ? tr.median : null;
           const tbasis = tr ? (tr === yt ? r.year + ' ' + r.trim : r.trim + ' ' + tr.year) : '';
           const price = +r.price;
-          return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, tbasis, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url, cr: CR(r.ext_color)};
+          return {id: r.id, car: r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : ''), ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price, target, tbasis, vs: target ? price - target : null, seller: r.seller + (r.location ? ', ' + r.location : ''), url: r.url, vin: r.vin || '', checked: r.last_checked || '', cr: CR(r.ext_color)};
         })
         .sort((a, b) => d3.ascending(Math.round((a.vs ?? 1e9) / 5000), Math.round((b.vs ?? 1e9) / 5000)) || d3.ascending(a.cr, b.cr) || d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9));
   }
-
-  const sel = document.querySelectorAll('#trimSel');
-  for (const s of sel) {
-    s.value = window.ptSel;
-    s.addEventListener('change', () => { window.ptSel = s.value; for (const n of ['chart', 'hsales', 'hseen', 'selname', 'target', 'tcount', 'twin', 'tlow', 'thigh']) dash.draw(n); });
-  }
-
-  const tRow = () => { const t = dash.data('targets'); return t.status === 'ok' ? t.data.find((r) => r.key === window.ptSel) : null; };
-  const label = () => { const [f, tr] = window.ptSel.split('|'); return (f.startsWith('718') ? '2022+ 718 ' : f === '911 992.2' ? '2025+ 911 ' : '2022–24 911 ') + tr; };
-  const mark = (el, field) => { el.setAttribute('data-source', 'targets'); el.setAttribute('data-field', field); el.setAttribute('data-where', 'key=' + window.ptSel); };
-  dash.onData(() => { const d = dash.data('deals'); for (const e of document.querySelectorAll('#dealsEmpty')) e.hidden = !(d.status === 'ok' && d.data.length === 0); });
-  dash.draw('selname', (el) => { el.textContent = label(); });
-  for (const [name, field, f] of [['target', 'median', fmt], ['tlow', 'p25', fmt], ['thigh', 'p75', fmt], ['tcount', 'n', String]]) {
-    dash.draw(name, (el) => { const r = tRow(); mark(el, field); el.textContent = r ? f(r[field]) : '—'; });
-  }
-  dash.draw('twin', (el) => { const r = tRow(); el.textContent = r ? r.window : '12 months'; });
-  dash.draw('kdot', (el) => { el.style.background = dash.colors[0]; });
-  dash.draw('kopen', (el) => { el.style.border = '1.5px solid ' + dash.colors[0]; });
-  dash.draw('kline', (el) => { el.style.background = 'var(--color-fg)'; });
-
-  dash.draw('ttable', (el) => {
-    const t = dash.data('targets');
-    el.replaceChildren();
-    if (t.status !== 'ok') return;
-    for (const r of t.data) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-key', r.key);
-      const cells = [r.family, r.trim, r.year, String(r.n), fmt(r.p25), fmt(r.median), fmt(r.p75), r.window, showDate(parse(r.last))];
-      cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i >= 3 && i <= 6) td.className = 'num'; if (i === 5) td.style.fontWeight = '600'; tr.append(td); });
-      el.append(tr);
-    }
-  });
-
-  const signed = (v) => (v == null ? '—' : (v > 0 ? '+' : '−') + fmt(Math.abs(v)));
-  const link = (td, text, url) => { if (/^https?:\/\//.test(url || '')) { const a = document.createElement('a'); a.className = 'pt-link'; a.href = url; a.textContent = text; td.append(a); } else td.textContent = text; return td; };
-  const carRows = (el, name, withTarget) => {
-    const d = dash.data(name);
-    el.replaceChildren();
-    if (d.status !== 'ok') return;
-    for (const r of d.data) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-key', r.id);
-      const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
-      link(add(''), r.car, r.url);
-      add((r.cr < 3 ? '★ ' : '') + (r.ext_color || '—'));
-      add(r.miles != null ? d3.format(',')(r.miles) : '—', 'num'); add(fmt(r.price), 'num');
-      if (withTarget) add(r.target ? fmt(r.target) : '—', 'num').title = r.tbasis ? 'Target: ' + r.tbasis : '';
-      add(signed(r.vs), 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad')).title = r.tbasis ? 'Target: ' + r.tbasis : '';
-      add(r.seller);
-      if (withTarget) link(add(''), 'View', r.url);
-      el.append(tr);
-    }
-  };
-  dash.draw('dtable', (el) => carRows(el, 'deals', true));
-  dash.draw('utable', (el) => carRows(el, 'unchecked', false));
-
-  dash.draw('p30plan', (el) => { el.textContent = fmt(PLAN); });
-  dash.draw('p30table', (el) => {
-    const d = dash.data('plan2030');
-    el.replaceChildren();
-    if (d.status !== 'ok') return;
-    for (const r of d.data) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-key', r.key);
-      const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
-      add(r.label);
-      add(r.median == null ? 'No sales' : fmt(r.median), 'num').style.fontWeight = '600';
-      add(r.n + ' in ' + r.win + ' months' + (r.n && r.n < 3 ? ' (thin)' : ''), 'num');
-      add(r.gap ?? '—', 'num' + (r.vs != null && r.vs <= 0 ? ' good' : ''));
-      el.append(tr);
-    }
-  });
-  dash.draw('f30n', (el) => { const d = dash.data('forecast2030'); el.textContent = d.status === 'ok' && d.data.length ? d.data.filter((r) => r.est != null && r.est <= PLAN).length + ' of ' + d.data.length : '—'; });
-  dash.draw('f30table', (el) => {
-    const d = dash.data('forecast2030');
-    el.replaceChildren();
-    if (d.status !== 'ok') return;
-    for (const r of d.data) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-key', r.key);
-      const add = (txt, cls) => { const td = document.createElement('td'); td.textContent = txt; if (cls) td.className = cls; tr.append(td); return td; };
-      add(r.label);
-      add(r.est == null ? 'No sales' : fmt(r.est), 'num').style.fontWeight = '600';
-      add(r.est == null ? '—' : fmt(r.low) + ' to ' + fmt(r.high), 'num');
-      add(r.fit ?? '—', r.est != null && r.est <= PLAN ? 'good' : '');
-      add(r.conf + ', ' + r.n + (r.n === 1 ? ' sale' : ' sales') + (r.same < 3 ? ' (' + (r.same ? 'only ' + r.same : 'none') + ' of the right age)' : ''));
-      el.append(tr);
-    }
-  });
-  dash.draw('p30sales', (el) => {
-    const d = dash.data('plan2030');
-    el.replaceChildren();
-    if (d.status !== 'ok') return;
-    for (const r of d.data) for (const s of r.sales.sort((a, b) => d3.descending(a.date, b.date))) {
-      const li = document.createElement('li');
-      link(li, s.year + ' ' + s.trim + ' · ' + fmt(s.p) + ' · ' + showDate(parse(s.date)) + (s.venue ? ' · ' + s.venue : ''), s.url);
-      el.append(li);
-    }
-  });
-  const none = (el, txt) => { const li = document.createElement('li'); li.textContent = txt; el.append(li); };
-  dash.draw('hsales', (el) => {
-    const s = dash.data('sales');
-    el.replaceChildren();
-    if (s.status !== 'ok') { none(el, '—'); return; }
-    const [fam, trim] = window.ptSel.split('|');
-    const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price && +r.model_year >= 2022 && r.date).sort((a, b) => d3.descending(a.date, b.date)).slice(0, 12);
-    if (!rows.length) { none(el, 'No results recorded for this trim yet.'); return; }
-    for (const r of rows) {
-      const li = document.createElement('li');
-      link(li, r.model_year + ' ' + r.trim + (r.trans ? ' · ' + r.trans : '') + (r.ext_color ? ' · ' + r.ext_color : '') + ' · ' + fmt(+r.price) + (r.outcome === 'sold' ? '' : ' high bid, not sold') + ' · ' + showDate(parse(r.date)) + (r.venue ? ' · ' + r.venue : '') + (/modified/i.test(r.notes || '') ? ' · modified' : ''), r.url);
-      el.append(li);
-    }
-  });
-  dash.draw('hseen', (el) => {
-    const l = dash.data('listings');
-    el.replaceChildren();
-    if (l.status !== 'ok') { none(el, '—'); return; }
-    const [fam, trim] = window.ptSel.split('|');
-    const rows = l.data.filter((r) => r.status === 'unverified' && !/reported|suspected/.test(r.damage_history || '') && r.trim === trim && +r.year >= 2022 && famOf(+r.year, r.trim) === fam && +r.price > 0 && +r.price <= 140000)
-      .sort((a, b) => d3.ascending(CR(a.ext_color), CR(b.ext_color)) || d3.ascending(+a.price, +b.price));
-    if (!rows.length) { none(el, 'None spotted for this trim.'); return; }
-    for (const r of rows) {
-      const li = document.createElement('li');
-      link(li, (CR(r.ext_color) < 3 ? '★ ' : '') + r.year + ' ' + r.trim + (r.body && r.body !== 'Coupe' ? ' ' + r.body : '') + ' · ' + (r.ext_color || 'color unknown') + ' · ' + fmt(+r.price) + (r.miles ? ' · ' + d3.format(',')(+r.miles) + ' mi' : '') + (r.seller ? ' · ' + r.seller : '') + (r.location ? ', ' + r.location : ''), r.url);
-      el.append(li);
-    }
-  });
-  dash.draw('deptable', (el) => {
-    const d = dash.data('dep2030');
-    el.replaceChildren();
-    if (d.status !== 'ok') return;
-    const cell = (v, n) => (v == null ? '—' : fmt(v) + ' (' + n + (n < 3 ? ', thin' : '') + ')');
-    for (const r of d.data) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-key', r.key);
-      [String(r.year), r.age + '\u00a0yr', cell(r.carrera, r.cn), cell(r.s, r.sn)].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'num'; tr.append(td); });
-      el.append(tr);
-    }
-  });
 
   const G25 = [['cayman', 'Cayman GTS 4.0'], ['boxster', 'Boxster GTS 4.0']];
   dash.calc('gts25sales', {
@@ -484,124 +343,365 @@
     inputs: ['listings'],
     fn: (listings) => listings
       .filter((r) => r.status === 'available' && +r.year === 2025 && /^(Cayman|Boxster) GTS 4\.0$/.test(r.trim || '') && +r.price > 0 && +r.price <= 140000)
-      .map((r) => ({id: r.id, car: r.year + ' ' + r.trim, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, history: r.damage_history || '', seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', cr: CR(r.ext_color)}))
+      .map((r) => ({id: r.id, car: r.year + ' ' + r.trim, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, history: r.damage_history || '', seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', vin: r.vin || '', checked: r.last_checked || '', cr: CR(r.ext_color)}))
       .sort((a, b) => d3.ascending(a.cr, b.cr) || d3.ascending(a.price, b.price))
   });
-  const g25mark = (el, src, field, where) => { el.setAttribute('data-source', src); el.setAttribute('data-field', field); el.setAttribute('data-where', where); return el; };
-  const g25span = (parent, text, src, field, where) => { const b = document.createElement('b'); b.textContent = text; parent.append(g25mark(b, src, field, where)); return b; };
-  dash.draw('g25stats', (el) => {
-    const d = dash.data('gts25sales');
-    el.replaceChildren();
-    if (d.status === 'error') { none(el, 'The auction sales failed to load.'); return; }
-    if (d.status !== 'ok') { none(el, '—'); return; }
-    for (const r of d.data) {
-      const li = document.createElement('li');
-      const w = 'key=' + r.key;
-      li.append(r.label + ': ');
-      if (!r.n) { li.append('no sales in the last 12 months.'); el.append(li); continue; }
-      g25span(li, String(r.n), 'gts25sales', 'n', w);
-      li.append(r.n === 1 ? ' sold, at ' : ' sold, median ');
-      g25span(li, fmt(r.median), 'gts25sales', 'median', w);
-      if (r.n > 1) { li.append(', ranging from '); g25span(li, fmt(r.low), 'gts25sales', 'low', w); li.append(' to '); g25span(li, fmt(r.high), 'gts25sales', 'high', w); }
-      li.append('. The latest sold for ');
-      g25span(li, fmt(r.last_price), 'gts25sales', 'last_price', w);
-      li.append(' on ' + showDate(parse(r.last_date)) + (r.last_venue ? ' at ' + r.last_venue : '') + '.');
-      if (r.n < 3) li.append(' Too few sales to call this a firm price.');
-      el.append(li);
-    }
+  dash.calc('pick2030', {
+    title: 'Best value within the budget today',
+    description: 'The first car in the best deals list that is also a base Carrera or Carrera S of model year 2022 to 2026 at $125,000 or less, confirmed available with no accidents reported.',
+    inputs: ['deals', 'list2030'],
+    fn: (deals, list) => { const c = new Map(list.filter((r) => r.confirmed).map((r) => [r.id, r])); return deals.filter((r) => c.has(r.id)).slice(0, 1).map((r) => ({...c.get(r.id), target: r.target, tbasis: r.tbasis, vs: r.vs})); }
   });
-  dash.draw('g25sales', (el) => {
-    const d = dash.data('gts25sales');
+
+  // Small builders. Everything that comes from the data goes in as text, never as markup.
+  const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null && k !== '')); return e; };
+  const web = (u) => /^https?:\/\//.test(u || '');
+  const link = (text, url) => { if (!web(url)) return document.createTextNode(text); const a = make('a', '', text); a.href = url; return a; };
+  const mark = (e, src, field, where) => { e.setAttribute('data-source', src); e.setAttribute('data-field', field); e.setAttribute('data-where', where); return e; };
+  const day = (s) => { const d = parse(s || ''); return d ? d3.utcFormat('%B %-d, %Y')(d) : ''; };
+  const miles = (v) => (v == null ? 'mileage not recorded' : d3.format(',')(v) + ' miles');
+  const empty = (el, text) => el.append(make(el.tagName === 'UL' ? 'li' : 'p', 'pt-none', text));
+  const rowsOf = (el, id, failed) => {
+    const d = dash.data(id);
     el.replaceChildren();
-    if (d.status !== 'ok') { none(el, '—'); return; }
-    const all = d.data.flatMap((r) => r.sales.map((s) => ({...s, label: r.label}))).sort((a, b) => d3.descending(a.date, b.date));
-    if (!all.length) { none(el, 'No 2025 cars sold at auction in the last 12 months.'); return; }
-    for (const s of all) {
-      const li = document.createElement('li');
-      link(li, s.label + (s.trans ? ' · ' + s.trans : '') + ' · ' + fmt(s.p) + ' · ' + showDate(parse(s.date)) + (s.venue ? ' · ' + s.venue : ''), s.url);
-      el.append(li);
-    }
-  });
-  const g25hist = (h) => (h === 'clean' ? 'no accidents reported' : /reported|suspected/.test(h) ? 'accident reported' : 'accident history not checked yet');
-  dash.draw('g25list', (el) => {
-    const d = dash.data('gts25list');
-    el.replaceChildren();
-    if (d.status === 'error') { none(el, 'The listings failed to load.'); return; }
-    if (d.status !== 'ok') { none(el, '—'); return; }
-    if (!d.data.length) { none(el, 'No confirmed-available 2025 GTS 4.0 at $140,000 or less right now.'); return; }
-    for (const r of d.data) {
-      const li = document.createElement('li');
-      const w = 'id=' + r.id;
-      link(li, (r.cr < 3 ? '★ ' : '') + r.car, r.url);
-      li.append(' · ' + (r.ext_color || 'color unknown') + (r.miles != null ? ' · ' + d3.format(',')(r.miles) + ' mi' : '') + ' · ');
-      g25span(li, fmt(r.price), 'gts25list', 'price', w);
-      li.append(' · ' + g25hist(r.history) + (r.seller ? ' · ' + r.seller : ''));
-      el.append(li);
-    }
-  });
+    if (d.status === 'ok') return d.data;
+    empty(el, d.status === 'error' ? failed || 'This part failed to load.' : 'Loading…');
+    return null;
+  };
+
+  // Photos are matched to a car by its VIN, or by its listing link where the VIN is missing.
+  const photoOf = (r) => {
+    const d = dash.data('photos');
+    if (d.status !== 'ok') return null;
+    const p = d.data.find((q) => (r.vin && q.vin === r.vin) || (r.url && q.listing_url === r.url));
+    return p && /^\/_blob\/[A-Za-z0-9]+$/.test(p.img || '') ? p : null;
+  };
+  const PAINT = [[/silver/, '#b9bec3'], [/chalk|crayon/, '#d3cfc4'], [/agate|gr[ae]y/, '#6c7075'], [/bordeaux/, '#5d1a24'], [/red|carmine/, '#c0101f'], [/black/, '#23211f'], [/white/, '#f4f2ee'], [/gentian/, '#233a8c'], [/blue/, '#1f7bd0'], [/green/, '#4b5a46'], [/yellow/, '#e8c21a'], [/orange/, '#d9601a'], [/brown/, '#5b4334']];
+  const paint = (c) => { const m = PAINT.find(([re]) => re.test((c || '').toLowerCase().split(',').pop())); return m ? m[1] : '#a59a93'; };
+  const SVG = 'http://www.w3.org/2000/svg';
+  const shape = (tag, attrs) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const standIn = (color) => {
+    const s = shape('svg', {viewBox: '0 0 640 370', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid slice'});
+    s.append(
+      shape('ellipse', {cx: 328, cy: 262, rx: 280, ry: 14, fill: 'rgba(0,0,0,.2)'}),
+      shape('path', {d: 'M62 226C62 200 92 188 150 180C196 174 216 168 238 156C284 128 330 116 390 117C452 119 508 146 556 180C582 190 592 206 590 228L584 240H62Z', fill: paint(color), stroke: '#3a322e', 'stroke-width': 3}),
+      shape('path', {d: 'M254 164C294 138 334 129 388 130C428 131 462 144 494 168C414 172 334 172 254 164Z', fill: '#2c2f33'}),
+      shape('path', {d: 'M366 130L372 170', stroke: paint(color), 'stroke-width': 7}),
+      ...[166, 486].flatMap((x) => [shape('circle', {cx: x, cy: 232, r: 39, fill: '#1d1b1a'}), shape('circle', {cx: x, cy: 232, r: 23, fill: '#a9adb0'}), shape('circle', {cx: x, cy: 232, r: 6, fill: '#1d1b1a'})]));
+    return s;
+  };
+  const NO_PHOTO = 'Drawing only, no photo yet';
+  const shot = (r, name, small, eager) => {
+    const box = make('span', 'pt-shot'), p = photoOf(r), note = make('span', 'pt-note');
+    box.append(standIn(r.ext_color));
+    const drawn = () => { note.textContent = small ? 'Drawing' : NO_PHOTO; };
+    if (p) {
+      const img = make('img');
+      img.alt = 'Photo of this ' + name + (r.ext_color ? ' in ' + r.ext_color : '') + ', from its listing';
+      img.decoding = 'async';
+      img.loading = eager ? 'eager' : 'lazy';
+      img.addEventListener('error', () => { img.remove(); drawn(); note.hidden = false; });
+      img.src = p.img;
+      box.append(img);
+      note.textContent = 'Photo: ' + (p.credit || 'the seller');
+      note.hidden = !!small;
+    } else drawn();
+    box.append(note);
+    return box;
+  };
+  const colorLine = (c, ...after) => {
+    const dot = make('i', 'pt-paint'); dot.style.background = paint(c);
+    const p = make('p', 'pt-facts', dot, c || 'Color not recorded');
+    p.append(...after);
+    if (CR(c) < 3) p.append(' ', make('span', 'pt-like', 'A color you prefer'));
+    return p;
+  };
+  const under = (v, zero, low, high) => make('p', 'pt-facts ' + (v <= 0 ? 'pt-good' : 'pt-over'), v === 0 ? zero : fmt(Math.abs(v)) + (v < 0 ? low : high));
+  const vsTarget = (r) => {
+    if (r.vs == null) return make('p', 'pt-facts pt-soft', 'No target price for this model yet');
+    const p = make('p', 'pt-facts ' + (r.vs <= 0 ? 'pt-good' : 'pt-over'));
+    p.append(r.vs === 0 ? 'Exactly its target of ' : fmt(Math.abs(r.vs)) + (r.vs < 0 ? ' below' : ' above') + ' its target of ', fmt(r.target));
+    return p;
+  };
+  const price = (r, src) => make('p', 'pt-price', mark(make('span', '', fmt(r.price)), src, 'price', 'id=' + r.id));
+  const nameOf = (r) => (r.car ? r.car.replace(/^(\d{4}) (Carrera)/, '$1 911 $2').replace(/^(\d{4}) (Cayman|Boxster)/, '$1 718 $2') : r.year + ' 911 ' + r.trim + (r.body ? ' ' + r.body : ''));
+  const checked = (r) => (r.checked ? 'Last checked ' + day(r.checked) : '');
+  const targetOf = (r) => { const d = dash.data('deals'); return d.status === 'ok' ? d.data.find((q) => q.id === r.id) : null; };
+  const basis = (t) => (t || '').replace('–', ' to 20').replace(' (all)', '');
+
+  // A large card with the photo on top.
+  const card = (r, src, extra) => {
+    const name = nameOf(r), t = src === 'list2030' ? targetOf(r) : null;
+    const body = make('div', 'pt-body', make('p', 'pt-name', link(name, r.url)), price(r, src));
+    if (src === 'list2030') body.append(under(r.price - PLAN, 'Exactly on the budget', ' under the budget', ' over the budget'));
+    if (t) body.append(vsTarget(t));
+    if (extra) body.append(make('p', 'pt-facts', extra));
+    body.append(colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', checked(r)));
+    return make('li', '', shot(r, name), body);
+  };
+  // A short row with a small photo on the left.
+  const row = (r, src, extra) => {
+    const name = nameOf(r);
+    const head = make('div', 'pt-head', shot(r, name, true), make('div', '', make('p', 'pt-name', link(name, r.url)), price(r, src)));
+    const body = make('div', 'pt-body');
+    if (extra) body.append(extra);
+    body.append(colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', checked(r)));
+    return make('li', '', head, body);
+  };
+
+  dash.draw('p30plan', (el) => { el.textContent = fmt(PLAN); });
   for (const [name, field] of [['l30n', 'n'], ['l30s', 's']]) {
     dash.draw(name, (el) => { const d = dash.data('list2030n'); el.textContent = d.status === 'ok' && d.data.length ? String(d.data[0][field]) : '—'; });
   }
-  const l30 = (el, confirmed, empty) => {
-    const d = dash.data('list2030');
-    el.replaceChildren();
-    if (d.status === 'error') { none(el, 'The listings failed to load.'); return; }
-    if (d.status !== 'ok') { none(el, '—'); return; }
-    const rows = d.data.filter((r) => r.confirmed === confirmed);
-    if (!rows.length) { none(el, empty); return; }
-    for (const r of rows) {
-      const li = document.createElement('li');
-      link(li, r.year + ' ' + r.trim + (r.body ? ' ' + r.body : ''), r.url);
-      li.append(' · ');
-      g25span(li, fmt(r.price), 'list2030', 'price', 'id=' + r.id);
-      li.append(' · ' + (r.ext_color || 'color not recorded') + ' · ' + (r.miles != null ? d3.format(',')(r.miles) + ' miles' : 'mileage not recorded') + (r.body ? '' : ' · body style not recorded') + (r.seller ? ' · ' + r.seller : '') + (r.todo ? ' · ' + r.todo : '') + (r.checked ? ' · last checked ' + showDate(parse(r.checked)) : ''));
+  dash.draw('l30when', (el) => { const d = dash.data('list2030'); el.textContent = (d.status === 'ok' && day(d3.max(d.data, (r) => r.checked))) || '—'; });
+  dash.draw('l30low', (el) => { const d = dash.data('list2030'), r = d.status === 'ok' ? d.data.find((q) => q.confirmed) : null; el.textContent = r ? fmt(r.price) : '—'; });
+  const fits = (d) => d.data.filter((r) => r.est != null && r.est <= PLAN).length;
+  dash.draw('f30n', (el) => { const d = dash.data('forecast2030'); el.textContent = d.status === 'ok' && d.data.length ? fits(d) + ' of ' + d.data.length : '—'; });
+  const cheapest = () => { const d = dash.data('forecast2030'); return d.status === 'ok' && d.data.length && d.data[0].est != null ? d.data[0] : null; };
+  dash.draw('f30best', (el) => { const r = cheapest(); el.textContent = r ? fmt(r.est) : '—'; });
+  dash.draw('f30bestcar', (el) => { const r = cheapest(); el.textContent = r ? r.label : '—'; });
+
+  dash.draw('pick', (el) => {
+    const d = rowsOf(el, 'pick2030');
+    if (!d) return;
+    if (!d.length) { empty(el, 'No confirmed car is within the budget right now.'); return; }
+    const r = d[0], name = nameOf(r);
+    const p = make('div', 'pt-body', make('p', 'pt-kicker', 'Best value within your budget today'), make('p', 'pt-name', link(name, r.url)), price(r, 'pick2030'));
+    p.append(vsTarget(r), colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', 'The target is the median auction price of the ' + basis(r.tbasis) + '.'));
+    el.append(shot(r, name, false, true), p);
+  });
+
+  const l30 = (el, confirmed, none, build) => {
+    const d = rowsOf(el, 'list2030', 'The listings failed to load.');
+    if (!d) return;
+    const rows = d.filter((r) => r.confirmed === confirmed);
+    if (!rows.length) empty(el, none); else el.append(...rows.map(build));
+  };
+  const todo = (r) => { const t = r.todo + (r.body ? '' : (r.todo ? ', ' : '') + 'body style not recorded'); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
+  dash.draw('l30ok', (el) => l30(el, true, 'No confirmed car is at this price right now.', (r) => card(r, 'list2030', todo(r))));
+  dash.draw('l30un', (el) => l30(el, false, 'No other car is at this price right now.', (r) => row(r, 'list2030', make('p', 'pt-facts pt-over', todo(r)))));
+
+  const deals = (el, id, none) => {
+    const d = rowsOf(el, id, 'The listings failed to load.');
+    if (!d) return;
+    if (!d.length) empty(el, none); else el.append(...d.map((r) => row(r, id, vsTarget(r))));
+  };
+  dash.draw('dlist', (el) => deals(el, 'deals', 'No confirmed car with a clean history is available right now.'));
+  dash.draw('ulist', (el) => deals(el, 'unchecked', 'No car is waiting for a history check right now.'));
+
+  // Buttons that show the whole of a long list.
+  const wanted = (r) => { const [fam, trim] = window.ptSel.split('|'); return [r.trim === trim, fam]; };
+  const hsales = () => { const s = dash.data('sales'); if (s.status !== 'ok') return null; return s.data.filter((r) => { const [ok, fam] = wanted(r); return ok && r.family === fam && r.price && +r.model_year >= 2022 && r.date; }).sort((a, b) => d3.descending(a.date, b.date)).slice(0, 12); };
+  const hseen = () => { const l = dash.data('listings'); if (l.status !== 'ok') return null; return l.data.filter((r) => { const [ok, fam] = wanted(r); return ok && r.status === 'unverified' && !/reported|suspected/.test(r.damage_history || '') && +r.year >= 2022 && famOf(+r.year, r.trim) === fam && +r.price > 0 && +r.price <= 140000; }).sort((a, b) => d3.ascending(CR(a.ext_color), CR(b.ext_color)) || d3.ascending(+a.price, +b.price)); };
+  const count = (id, test) => () => { const d = dash.data(id); return d.status === 'ok' ? d.data.filter(test || (() => true)).length : 0; };
+  const LISTS = {
+    'list-ok': ['nok', count('list2030', (r) => r.confirmed), 6], 'list-un': ['nun', count('list2030', (r) => !r.confirmed), 8],
+    'list-deals': ['ndeals', count('deals'), 8], 'list-unchecked': ['nunchecked', count('unchecked'), 8],
+    'list-hsales': ['nhsales', () => (hsales() || []).length, 6], 'list-hseen': ['nhseen', () => (hseen() || []).length, 6]
+  };
+  const buttons = document.querySelectorAll('.pt-more');
+  const sizeButtons = () => { for (const b of buttons) { const l = LISTS[b.getAttribute('data-list')]; b.hidden = !l || l[1]() <= l[2]; } };
+  for (const id in LISTS) dash.draw(LISTS[id][0], (el) => { el.textContent = String(LISTS[id][1]()); });
+  dash.onData(sizeButtons);
+  for (const b of buttons) b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    [...b.children].forEach((s, i) => { s.hidden = (i === 0) === open; });
+    for (const u of document.querySelectorAll('#' + b.getAttribute('data-list'))) { u.classList.toggle('pt-short', !open); if (!open) u.scrollIntoView({block: 'start'}); }
+  });
+
+  // Bars that share one price scale.
+  const scale = (lo, hi) => { const a = Math.floor(lo / 10000) * 10000, b = Math.ceil(hi / 10000) * 10000; const f = (v) => (100 * (v - a)) / (b - a || 1); f.ticks = d3.ticks(a, b, 4).filter((t) => t > a && t < b); return f; };
+  const bit = (cls, left, width) => { const i = make('i', cls); i.style.left = left + '%'; if (width != null) i.style.width = width + '%'; return i; };
+  const axis = (x) => { const a = make('div', 'pt-axis'); a.setAttribute('aria-hidden', 'true'); for (const t of x.ticks) { const s = make('span', '', short(t)); s.style.left = x(t) + '%'; a.append(s); } return a; };
+
+  const FIT = {'Yes': 'all within the budget', 'Probably': 'and the top of it is over the budget', 'Probably not': 'and only the bottom of it is within the budget', 'No': 'all over the budget'};
+  const HEAD = {'Yes': 'Yes, this should fit.', 'Probably': 'This will probably fit.', 'Probably not': 'This will probably not fit.', 'No': 'This should not fit.'};
+  dash.draw('f30bars', (el) => {
+    const d = rowsOf(el, 'forecast2030', 'The estimates failed to load.');
+    if (!d) return;
+    const some = d.filter((r) => r.est != null);
+    if (!some.length) { empty(el, 'There are not enough sales for an estimate yet.'); return; }
+    const x = scale(Math.min(PLAN, d3.min(some, (r) => r.low)), Math.max(PLAN, d3.max(some, (r) => r.high)));
+    for (const r of d) {
+      const w = 'key=' + r.key, li = make('li');
+      const best = mark(make('strong', '', r.est == null ? 'No sales' : fmt(r.est)), 'forecast2030', 'est', w);
+      li.append(make('div', 'pt-top', make('b', '', r.label.replace(' ', ' 911 ')), best));
+      if (r.est != null) {
+        const hi = r.est > PLAN ? ' pt-hi' : '';
+        li.append(make('div', 'pt-track', bit('pt-fill' + hi, x(r.low), x(r.high) - x(r.low)), bit('pt-goal', x(PLAN)), bit('pt-dot' + hi, x(r.est))));
+        li.append(make('p', 'pt-say', make('b', r.est <= PLAN ? 'pt-good' : 'pt-over', HEAD[r.fit]), ' The likely range is ', mark(make('span', '', fmt(r.low)), 'forecast2030', 'low', w), ' to ', mark(make('span', '', fmt(r.high)), 'forecast2030', 'high', w), ', ' + FIT[r.fit] + '. ' + r.conf + ' confidence, based on ' + r.n + (r.n === 1 ? ' sale' : ' sales') + (r.same < 3 ? ', with ' + (r.same ? 'only ' + r.same : 'none') + ' at exactly the right age' : '') + '.'));
+      }
       el.append(li);
     }
-  };
-  dash.draw('l30ok', (el) => l30(el, true, 'No confirmed car at this price right now.'));
-  dash.draw('l30un', (el) => l30(el, false, 'No other cars at this price right now.'));
+    const ax = make('li'); ax.append(axis(x)); el.append(ax);
+  });
+
+  dash.draw('p30bars', (el) => {
+    const d = rowsOf(el, 'plan2030', 'The auction sales failed to load.');
+    if (!d) return;
+    const some = d.filter((r) => r.median != null);
+    if (!some.length) { empty(el, 'No sales are recorded yet.'); return; }
+    const x = scale(Math.min(PLAN, d3.min(some, (r) => r.median)) - 5000, Math.max(PLAN, d3.max(some, (r) => r.median)));
+    for (const r of d) {
+      const w = 'key=' + r.key, li = make('li');
+      li.append(make('div', 'pt-top', make('b', '', r.label.replace(' ', ' 911 ')), mark(make('strong', '', r.median == null ? 'No sales' : fmt(r.median)), 'plan2030', 'median', w)));
+      if (r.median != null) {
+        const lo = Math.min(r.median, PLAN), hi = Math.max(r.median, PLAN);
+        li.append(make('div', 'pt-track', bit('pt-fill pt-bar' + (r.vs > 0 ? ' pt-hi' : ''), x(lo), x(hi) - x(lo)), bit('pt-goal', x(PLAN))));
+        li.append(make('p', 'pt-say', make('b', r.vs <= 0 ? 'pt-good' : 'pt-over', r.vs === 0 ? 'Exactly on the budget' : r.gap + ' the budget'), ', from ' + r.n + (r.n === 1 ? ' sale' : ' sales') + ' in the last ' + r.win + ' months' + (r.n < 3 ? ', which is too few to rely on (thin)' : '') + '.'));
+      }
+      el.append(li);
+    }
+    const ax = make('li'); ax.append(axis(x)); el.append(ax);
+  });
+
+  const sale = (name, p, url, small) => make('li', '', make('div', 'pt-top', make('b', '', link(name, url)), make('strong', '', p)), make('small', '', small));
+  dash.draw('p30sales', (el) => {
+    const d = rowsOf(el, 'plan2030', 'The auction sales failed to load.');
+    if (!d) return;
+    for (const r of d) for (const s of [...r.sales].sort((a, b) => d3.descending(a.date, b.date))) el.append(sale(s.year + ' 911 ' + s.trim, fmt(s.p), s.url, 'Sold ' + day(s.date) + (s.venue ? ' on ' + s.venue : '')));
+    if (!el.children.length) empty(el, 'No sales are recorded yet.');
+  });
+  dash.draw('deptable', (el) => {
+    const d = dash.data('dep2030');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = make('tr');
+      tr.setAttribute('data-key', r.key);
+      const cell = (v, n) => (v == null ? make('td', '', '—') : make('td', '', fmt(v), make('span', '', n + (n === 1 ? ' sale' : ' sales') + (n < 3 ? ', too few' : ''))));
+      tr.append(make('td', '', String(r.year)), make('td', '', r.age + (r.age === 1 ? ' year' : ' years')), cell(r.carrera, r.cn), cell(r.s, r.sn));
+      el.append(tr);
+    }
+  });
+
+  dash.draw('g25stats', (el) => {
+    const d = rowsOf(el, 'gts25sales', 'The auction sales failed to load.');
+    if (!d) return;
+    const all = d.filter((r) => r.n), x = all.length ? scale(d3.min(all, (r) => r.low) - 2000, d3.max(all, (r) => r.high) + 2000) : null;
+    for (const r of d) {
+      const w = 'key=' + r.key, m = (t, f) => mark(make('b', '', t), 'gts25sales', f, w), box = make('div');
+      box.append(make('p', 'pt-kicker', r.label.replace('2025 ', '2025 718 ')));
+      if (!r.n) { box.append(make('p', 'pt-facts', 'None sold in the last 12 months.')); el.append(box); continue; }
+      box.append(make('p', 'pt-price', mark(make('span', '', fmt(r.median)), 'gts25sales', 'median', w)));
+      if (r.n > 1) box.append(make('div', 'pt-track', bit('pt-fill', x(r.low), x(r.high) - x(r.low)), bit('pt-dot', x(r.median))));
+      const p = make('p', 'pt-facts');
+      if (r.n === 1) p.append('This is the one car sold.');
+      else p.append('This is the median of ', m(String(r.n), 'n'), ' sales. They ranged from ', m(fmt(r.low), 'low'), ' to ', m(fmt(r.high), 'high'), '.');
+      const q = make('p', 'pt-facts', 'The latest sold for ', m(fmt(r.last_price), 'last_price'), ' on ' + day(r.last_date) + (r.last_venue ? ' on ' + r.last_venue : '') + '.');
+      if (r.n < 3) q.append(' That is too few sales to call this a firm price.');
+      box.append(p, q);
+      el.append(box);
+    }
+  });
+  dash.draw('g25sales', (el) => {
+    const d = rowsOf(el, 'gts25sales', 'The auction sales failed to load.');
+    if (!d) return;
+    const all = d.flatMap((r) => r.sales.map((s) => ({...s, label: r.label}))).sort((a, b) => d3.descending(a.date, b.date));
+    if (!all.length) { empty(el, 'No 2025 cars sold at auction in the last 12 months.'); return; }
+    for (const s of all) el.append(sale(s.label.replace('2025 ', '2025 718 '), fmt(s.p), s.url, 'Sold ' + day(s.date) + (s.venue ? ' on ' + s.venue : '') + (s.trans ? ', ' + s.trans : '')));
+  });
+  const hist = (h) => (h === 'clean' ? 'No accidents reported' : /reported/.test(h) ? 'An accident has been reported' : /suspected/.test(h) ? 'A title or accident problem is suspected, so check its history report' : 'Accident history not checked yet');
+  dash.draw('g25list', (el) => {
+    const d = rowsOf(el, 'gts25list', 'The listings failed to load.');
+    if (!d) return;
+    if (!d.length) empty(el, 'No confirmed 2025 GTS 4.0 is for sale at $140,000 or less right now.'); else el.append(...d.map((r) => card(r, 'gts25list', hist(r.history))));
+  });
   dash.draw('g25est', (el) => {
     const d = dash.data('gts25est');
     const t = d.status === 'ok' && d.data.length ? d.data[0].text : '';
-    el.textContent = t || (d.status === 'loading' ? '—' : 'No estimate saved yet.');
+    el.textContent = t || (d.status === 'loading' ? '—' : 'No estimate has been saved yet.');
+  });
+
+  const FAM = {'718 982': ['718 ', ''], '911 992.1': ['911 ', ', 2022 to 2024'], '911 992.2': ['911 ', ', 2025 and newer']};
+  const modelName = (fam, trim) => (FAM[fam] || ['', ''])[0] + trim + (fam === '911 992.1' && trim === 'Carrera T' ? ', 2023 to 2024' : fam === '718 982' ? ', 2022 and newer' : (FAM[fam] || ['', ''])[1]);
+  dash.draw('tcards', (el) => {
+    const d = rowsOf(el, 'targets', 'The auction sales failed to load.');
+    if (!d) return;
+    if (!d.length) { empty(el, 'No sales are recorded yet.'); return; }
+    const x = scale(d3.min(d, (r) => r.p25), d3.max(d, (r) => r.p75));
+    const words = (r) => {
+      const w = 'key=' + r.key, m = (v, f) => mark(make('span', '', fmt(v)), 'targets', f, w);
+      const one = r.n === 1, p = make('p', 'pt-say');
+      if (one) p.append('This is the one car sold in the last ' + r.window + ', on ' + day(r.last) + '.');
+      else p.append('The middle half sold for ', m(r.p25, 'p25'), ' to ', m(r.p75, 'p75'), '. That comes from ' + r.n + ' sales in the last ' + r.window + ', the latest on ' + day(r.last) + '.');
+      if (r.n < 3) p.append(' That is too few to rely on.');
+      return p;
+    };
+    const line = (r, name) => [make('div', 'pt-top', make('b', '', name), mark(make('strong', '', fmt(r.median)), 'targets', 'median', 'key=' + r.key)), make('div', 'pt-track', bit('pt-fill', x(r.p25), x(r.p75) - x(r.p25)), bit('pt-dot', x(r.median))), words(r)];
+    for (const [key, g] of d3.group(d, (r) => r.family + '|' + r.trim)) {
+      const all = g.find((r) => r.key === key), years = g.filter((r) => r.key !== key);
+      if (!all) continue;
+      const ul = make('ul', 'pt-bars', ...years.map((r) => make('li', '', ...line(r, r.year))));
+      el.append(make('div', 'pt-trim', ...line(all, modelName(all.family, all.trim)), make('details', '', make('summary', '', 'See each model year'), ul)));
+    }
+  });
+
+  const picks = document.querySelectorAll('#trimSel');
+  for (const s of picks) {
+    s.value = window.ptSel;
+    s.addEventListener('change', () => { window.ptSel = s.value; for (const n of ['chart', 'hsales', 'hseen', 'selname', 'target', 'tcount', 'twin', 'tlow', 'thigh', 'nhsales', 'nhseen']) dash.draw(n); sizeButtons(); });
+  }
+  const tRow = () => { const t = dash.data('targets'); return t.status === 'ok' ? t.data.find((r) => r.key === window.ptSel) : null; };
+  dash.draw('selname', (el) => { const [f, t] = window.ptSel.split('|'); el.textContent = modelName(f, t).replace(', ', ' from '); });
+  for (const [name, field, f] of [['target', 'median', fmt], ['tlow', 'p25', fmt], ['thigh', 'p75', fmt], ['tcount', 'n', String]]) {
+    dash.draw(name, (el) => { const r = tRow(); mark(el, 'targets', field, 'key=' + window.ptSel); el.textContent = r ? f(r[field]) : '—'; });
+  }
+  dash.draw('twin', (el) => { const r = tRow(); el.textContent = r ? r.window : '12 months'; });
+
+  const saleWords = (r) => [(r.outcome === 'sold' ? 'Sold ' : 'High bid that did not sell, ') + day(r.date) + (r.venue ? ' on ' + r.venue : ''), r.ext_color, r.trans, /modified/i.test(r.notes || '') ? 'modified car' : ''].filter(Boolean).join(', ');
+  const fullName = (y, trim, body) => y + (/GTS 4\.0/.test(trim) ? ' 718 ' : ' 911 ') + trim + (body && body !== 'Coupe' && !/GTS 4\.0/.test(trim) ? ' ' + body : '');
+  dash.draw('hsales', (el) => {
+    const rows = hsales();
+    el.replaceChildren();
+    if (!rows) { empty(el, dash.data('sales').status === 'error' ? 'The auction sales failed to load.' : 'Loading…'); return; }
+    if (!rows.length) { empty(el, 'No results are recorded for this model yet.'); return; }
+    for (const r of rows) el.append(sale(fullName(r.model_year, r.trim), fmt(+r.price), r.url, saleWords(r)));
+  });
+  dash.draw('hseen', (el) => {
+    const rows = hseen();
+    el.replaceChildren();
+    if (!rows) { empty(el, dash.data('listings').status === 'error' ? 'The listings failed to load.' : 'Loading…'); return; }
+    if (!rows.length) { empty(el, 'None have been seen for this model.'); return; }
+    for (const r of rows) el.append(sale(fullName(r.year, r.trim, r.body), fmt(+r.price), r.url, [r.ext_color || 'Color not recorded', r.miles ? miles(+r.miles) : '', r.seller, r.location, r.last_checked ? 'last checked ' + day(r.last_checked) : ''].filter(Boolean).join(', ')));
   });
 
   dash.draw('chart', (el) => {
     const s = dash.data('sales');
     el.replaceChildren();
-    if (s.status === 'error') { el.textContent = 'Sales data failed to load.'; return; }
-    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    if (s.status !== 'ok') { empty(el, s.status === 'error' ? 'The auction sales failed to load.' : 'Loading…'); return; }
     const [fam, trim] = window.ptSel.split('|');
     const rows = s.data.filter((r) => r.family === fam && r.trim === trim && r.price && +r.model_year >= 2022).map((r) => ({...r, d: parse(r.date), p: +r.price})).filter((r) => r.d).sort((a, b) => a.d - b.d);
-    if (!rows.length) { el.textContent = 'No sales recorded for this trim yet.'; return; }
-    const W = el.clientWidth || 600, H = 380, m = {t: 16, r: 16, b: 32, l: 56};
+    if (!rows.length) { empty(el, 'No sales are recorded for this model yet.'); return; }
+    const W = el.clientWidth || 600, H = W < 520 ? 320 : 380, m = {t: 16, r: 12, b: 32, l: 52};
     const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).nice().range([m.l, W - m.r]);
     if (x.domain()[0].getTime() === x.domain()[1].getTime()) x.domain([d3.utcMonth.offset(rows[0].d, -3), d3.utcMonth.offset(rows[0].d, 3)]);
     const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.p)).nice().range([H - m.b, m.t]);
     const [y0, y1] = y.domain(); if (y0 === y1) y.domain([y0 - 10000, y1 + 10000]);
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Auction sale prices for ${label()} over time`);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Auction sale prices over time for the ${modelName(fam, trim)}`);
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 7).tickSizeOuter(0));
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(short).tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
     const sold = rows.filter((r) => r.outcome === 'sold' && !/modified/i.test(r.notes || ''));
     const med = sold.map((r) => { const from = d3.utcMonth.offset(r.d, -6); return {d: r.d, v: d3.median(sold.filter((q) => q.d > from && q.d <= r.d), (q) => q.p)}; });
     const tr = tRow();
-    if (tr) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tr.median)).attr('y2', y(tr.median)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
-    if (med.length > 1) svg.append('path').datum(med).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
+    if (tr) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tr.median)).attr('y2', y(tr.median)).style('stroke', 'var(--claret)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+    if (med.length > 1) svg.append('path').datum(med).attr('fill', 'none').style('stroke', 'var(--ink)').attr('stroke-width', 2.5).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
     const tip = d3.select(el).append('div').attr('class', 'pt-tip').style('display', 'none');
     svg.append('g').selectAll('a').data(rows).join('a')
-      .attr('href', (r) => (/^https?:\/\//.test(r.url || '') ? r.url : null))
+      .attr('href', (r) => (web(r.url) ? r.url : null))
       .append('circle')
-      .attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.p)).attr('r', 6)
-      .style('fill', (r) => (r.outcome === 'sold' ? dash.colors[0] : 'var(--color-panel)'))
-      .style('stroke', dash.colors[0]).attr('stroke-width', 1.5)
-      .style('cursor', (r) => (/^https?:\/\//.test(r.url || '') ? 'pointer' : null))
+      .attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.p)).attr('r', W < 520 ? 5 : 6)
+      .style('fill', (r) => (r.outcome === 'sold' ? 'var(--teal)' : 'var(--bg)'))
+      .style('stroke', (r) => (r.outcome === 'sold' ? 'var(--bg)' : 'var(--teal)')).attr('stroke-width', (r) => (r.outcome === 'sold' ? 1 : 2))
+      .style('cursor', (r) => (web(r.url) ? 'pointer' : null))
       .on('pointerenter', (ev, r) => {
         tip.style('display', null).html('');
-        tip.append('div').append('b').text(fmt(r.p) + (r.outcome === 'sold' ? '' : ' high bid'));
-        tip.append('div').text(r.model_year + ' ' + r.trim + (r.trans ? ' · ' + r.trans : '') + (r.miles ? ' · ' + d3.format(',')(+r.miles) + ' mi' : ''));
-        tip.append('span').text(showDate(r.d) + (r.venue ? ' · ' + r.venue : '') + (r.location ? ' · ' + r.location : ''));
+        tip.append('div').append('b').text(fmt(r.p) + (r.outcome === 'sold' ? '' : ' high bid, not sold'));
+        tip.append('div').text(fullName(r.model_year, r.trim) + (r.miles ? ', ' + miles(+r.miles) : ''));
+        tip.append('span').text(saleWords(r));
         const bx = el.getBoundingClientRect(), cx = ev.clientX - bx.left, cy = ev.clientY - bx.top;
-        tip.style('left', Math.min(cx + 12, W - 250) + 'px').style('top', Math.max(cy - 70, 0) + 'px');
+        tip.style('left', Math.max(0, Math.min(cx + 12, W - 236)) + 'px').style('top', Math.max(cy - 90, 0) + 'px');
       })
       .on('pointerleave', () => tip.style('display', 'none'));
   });
