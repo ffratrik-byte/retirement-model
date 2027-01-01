@@ -16,7 +16,8 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
 - Currently drive a 2019 Audi S5. Want Android Auto: only 2022+ 992.1 911s have it from the factory; CarPlay-only cars (991.2, 718) are OK as a fallback with a spare iPhone.
 - Candidate models:
   - SCOPE (2026-12-08): model year 2022 or newer only. No GTS of any 911 kind, not even for reference.
-  - 911 992.1 (2022–2024): Carrera, Carrera 4, Carrera T, Carrera S, Carrera 4S. Favorite so far: base Carrera or Carrera 4.
+  - Frank, January 1, 2027: drop the Carrera T. Keep its rows in the CSVs, add no new ones, and show it nowhere. The dashboard leaves it out through the `DROPPED` list near the top of the script in `dashboard/index.html`. To bring it back, take it off that list and add its two lines to the model picker (`#trimSel`) again.
+  - 911 992.1 (2022–2024): Carrera, Carrera 4, Carrera S, Carrera 4S. Favorite so far: base Carrera or Carrera 4.
   - 911 992.2 (2025+): same trims, added 2026-12-08. BaT's 992 trim keyword pages cover both generations; classic.com has /m/porsche/911/992/9922/<trim>/.
   - (991.2 dropped 2026-12-08: all pre-2022.)
   - 718 Cayman / Boxster GTS 4.0, 2022+ (6-cyl only). NO 4-cylinder 718s. NO GT4 / Spyder.

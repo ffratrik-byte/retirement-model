@@ -139,8 +139,6 @@
         <option value="911 992.1|Carrera 4">911 Carrera 4, 2022 to 2024</option>
         <option value="911 992.1|Carrera 4S">911 Carrera 4S, 2022 to 2024</option>
         <option value="911 992.2|Carrera 4S">911 Carrera 4S, 2025 and newer</option>
-        <option value="911 992.1|Carrera T">911 Carrera T, 2023 to 2024</option>
-        <option value="911 992.2|Carrera T">911 Carrera T, 2025 and newer</option>
         <option value="718 982|Cayman GTS 4.0">718 Cayman GTS 4.0, 2022 and newer</option>
         <option value="718 982|Boxster GTS 4.0">718 Boxster GTS 4.0, 2022 and newer</option>
       </select>
@@ -173,11 +171,13 @@
   window.ptSel = window.ptSel || '911 992.1|Carrera';
   const famOf = (y, trim) => (/GTS 4\.0/.test(trim || '') ? '718 982' : y >= 2025 ? '911 992.2' : y >= 2020 ? '911 992.1' : y >= 2017 ? '911 991.2' : 'older');
   const TRIM_ORDER = ['Boxster GTS 4.0', 'Cayman GTS 4.0', 'Carrera', 'Carrera 4', 'Carrera T', 'Carrera S', 'Carrera 4S'];
-  const inScope = (y, fam, trim) => y >= 2022 && (fam === '718 982' || ((fam === '911 992.1' || fam === '911 992.2') && !/GTS/.test(trim || '')));
+  // Trims left out of the whole page. Their rows stay in the CSVs. To bring one back, take it off this list and put its lines back in the model picker (#trimSel).
+  const DROPPED = ['Carrera T'];
+  const inScope = (y, fam, trim) => y >= 2022 && !DROPPED.includes(trim) && (fam === '718 982' || ((fam === '911 992.1' || fam === '911 992.2') && !/GTS/.test(trim || '')));
 
   dash.calc('targets', {
     title: 'Target price by trim',
-    description: 'Median and middle half of auction sale prices for 2022-or-newer cars, per trim (all years) and per model year, last 12 months (24 if fewer than 3 sales). Modified cars, unsold bids and 911 GTS excluded.',
+    description: 'Median and middle half of auction sale prices for 2022-or-newer cars, per trim (all years) and per model year, last 12 months (24 if fewer than 3 sales). Modified cars, unsold bids, 911 GTS and trims Frank has dropped are excluded.',
     inputs: ['sales'],
     fn: (sales) => {
       const now = new Date();
