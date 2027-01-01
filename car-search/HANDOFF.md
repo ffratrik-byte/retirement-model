@@ -10,6 +10,8 @@ I'm shopping for a used Porsche and you're picking up work from an earlier cloud
 - I live near ZIP 21904 (Port Deposit, MD). Willing to buy up to ~200+ miles away or have a car shipped.
 - Budget: under $140K. Not buying immediately (waiting on a job outcome), so this is tracking and research.
 - The 2030 car (set 2027-01-01): I plan to buy a used 911 for everyday driving in July 2030, with a budget of $125,000 in today's dollars. It can be any base Carrera or Carrera S of model year 2022 to 2026. Judge it on price, with no limit by generation or age. This replaces the earlier target of a 992.2 base Carrera alone.
+  - In every monthly report, the "2030 car" part lists every base Carrera and Carrera S of model year 2022 to 2026 that is for sale at $125,000 or less, beside the medians, and not only the cheapest one. Put cars confirmed available with a clean history first, then the rest, each group with the cheapest first. Label Cabriolets, and label any car whose history or availability is unconfirmed. Leave out Targas and cars with a reported or suspected accident.
+  - A median over $125,000 does not mean that a car doesn't fit. The median is the middle auction price for that year, and cheaper cars can come up.
 - Currently drive a 2019 Audi S5. Want Android Auto: only 2022+ 992.1 911s have it from the factory; CarPlay-only cars (991.2, 718) are OK as a fallback with a spare iPhone.
 - Candidate models:
   - SCOPE (2026-12-08): model year 2022 or newer only. No GTS of any 911 kind, not even for reference.

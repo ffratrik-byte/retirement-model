@@ -5,7 +5,6 @@
 .pt-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
 .pt-lede{font-size:17px;max-width:62ch;margin:0;color:var(--color-fg)}
 .pt-lede b{font-weight:600;white-space:nowrap}
-.pt-lede b.pt-wrap{white-space:normal}
 .pt-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
 .pt-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
 .pt-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 12px}
@@ -47,12 +46,19 @@
   <section class="pt-card" id="plan2030">
     <h2>The 2030 car</h2>
     <p class="pt-sub">The retirement plan budgets <span data-draw="p30plan">—</span> in today's dollars for a used 911 bought in July 2030. It can be a base Carrera or a Carrera S from any model year between 2022 and 2026, and the choice comes down to price.</p>
-    <p class="pt-lede">Selling at or under <span data-draw="p30plan">—</span> today: <b class="pt-wrap" data-draw="p30under" data-source="plan2030">—</b>.</p>
-    <h3 class="pt-h3" id="plan2030-table">Today's auction price of each model year, compared with the budget</h3>
-    <p class="pt-sub">The car furthest under the budget comes first. Each price is the median of unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices, not a forecast for 2030, when every one of these cars will be older.</p>
+    <p class="pt-lede">Number of these cars listed for sale at <span data-draw="p30plan">—</span> or less: <b data-draw="l30n" data-source="list2030n" data-field="n" data-row="0">—</b>. Carrera S cars among them: <b data-draw="l30s" data-source="list2030n" data-field="s" data-row="0">—</b>.</p>
+    <h3 class="pt-h3" id="plan2030-forsale">Cars for sale at <span data-draw="p30plan">—</span> or less, confirmed available with no accidents reported</h3>
+    <p class="pt-sub">Cheapest first, at the seller's asking price. Coupes and Cabriolets both count, and Targas are left out. Click a car to open its listing.</p>
+    <ul class="pt-list" data-draw="l30ok" data-source="list2030"></ul>
+    <h3 class="pt-h3" id="plan2030-unconfirmed">Cars listed at <span data-draw="p30plan">—</span> or less that still need checking</h3>
+    <p class="pt-sub">Cheapest first. Each line says what has not been confirmed yet. Cars with a reported or suspected accident are left out.</p>
+    <ul class="pt-list" data-draw="l30un" data-source="list2030"></ul>
+    <h3 class="pt-h3" id="plan2030-table">The middle auction price for each model year</h3>
+    <p class="pt-sub">The median is the middle price: half of the cars counted sold for that much or less, and half for that much or more. A median over <span data-draw="p30plan">—</span> therefore does not rule a car out, because cheaper ones can come up. The cars above are the ones listed within the budget today. The median tells you how good a price <span data-draw="p30plan">—</span> would be for that year.</p>
+    <p class="pt-sub">The lowest median comes first. Each one counts unmodified coupes sold at auction in the last 12 months, or in the last 24 months where fewer than three sold. Cabriolets and high bids that did not sell are left out, so a price here can differ from the target prices further down the page. A median from fewer than three sales is marked as thin, because one sale can move it a long way. These are today's prices, not a forecast for 2030, when every one of these cars will be older.</p>
     <div class="pt-scroll">
       <table class="pt-fit" data-source="plan2030" data-row-key="key">
-        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Median sale price</th><th class="num" data-field="n">Number of sales</th><th class="num" data-field="gap">Compared with <span data-draw="p30plan">—</span></th></tr></thead>
+        <thead><tr><th data-field="label">Car</th><th class="num" data-field="median">Median sale price</th><th class="num" data-field="n">Number of sales</th><th class="num" data-field="gap">Median compared with <span data-draw="p30plan">—</span></th></tr></thead>
         <tbody data-draw="p30table"></tbody>
       </table>
     </div>
@@ -223,6 +229,31 @@
     })).sort((a, b) => d3.ascending(a.vs ?? 1e9, b.vs ?? 1e9) || d3.ascending(a.label, b.label))
   });
 
+  dash.calc('list2030', {
+    title: 'Cars for sale within the 2030 budget',
+    description: 'Every base Carrera and Carrera S of model year 2022 to 2026 listed for sale at $125,000 or less. Coupes and Cabriolets count. Targas, sold cars and cars with a reported or suspected accident are left out.',
+    inputs: ['listings'],
+    fn: (listings) => listings
+      .filter((r) => (r.status === 'available' || r.status === 'unverified') && (r.trim === 'Carrera' || r.trim === 'Carrera S') && +r.year >= 2022 && +r.year <= 2026 && +r.price > 0 && +r.price <= PLAN && !/reported|suspected/.test(r.damage_history || ''))
+      .map((r) => {
+        const code = (/wp0([abc])/i.exec((r.vin || '') + ' ' + (r.url || '')) || [])[1];
+        const body = r.body || {a: 'Coupe', b: 'Targa', c: 'Cabriolet'}[(code || '').toLowerCase()] || '';
+        const open = r.status === 'available', clean = r.damage_history === 'clean';
+        const todo = [];
+        if (!open) todo.push(/pending sale/i.test(r.status_source || '') ? 'a sale is pending' : 'not confirmed as still for sale');
+        if (!clean) todo.push('accident history not checked');
+        return {id: r.id, year: +r.year, trim: r.trim, body, ext_color: r.ext_color || '', miles: r.miles ? +r.miles : null, price: +r.price, seller: (r.seller || '') + (r.location ? ', ' + r.location : ''), url: r.url || '', checked: r.last_checked || '', confirmed: open && clean, todo: todo.join(', ')};
+      })
+      .filter((r) => r.body !== 'Targa')
+      .sort((a, b) => d3.descending(a.confirmed, b.confirmed) || d3.ascending(a.price, b.price))
+  });
+  dash.calc('list2030n', {
+    title: 'How many cars are for sale within the 2030 budget',
+    description: 'Number of cars in the list of base Carreras and Carrera S cars for sale at $125,000 or less, how many are a Carrera S, and how many are confirmed available with no accidents reported.',
+    inputs: ['list2030'],
+    fn: (list) => [{n: list.length, s: list.filter((r) => r.trim === 'Carrera S').length, confirmed: list.filter((r) => r.confirmed).length}]
+  });
+
   dash.calc('dep2030', {
     title: 'How fast the 911 loses value',
     description: '992.1 Carrera and Carrera S unmodified coupe auction medians by model year, with age today.',
@@ -306,12 +337,6 @@
   dash.draw('utable', (el) => carRows(el, 'unchecked', false));
 
   dash.draw('p30plan', (el) => { el.textContent = fmt(PLAN); });
-  dash.draw('p30under', (el) => {
-    const d = dash.data('plan2030');
-    if (d.status !== 'ok') { el.textContent = '—'; return; }
-    const cars = d.data.filter((r) => r.vs != null && r.vs <= 0).map((r) => r.label + (r.n < 3 ? ' (thin)' : ''));
-    el.textContent = cars.length ? cars.join(', ') : 'none of these cars';
-  });
   dash.draw('p30table', (el) => {
     const d = dash.data('plan2030');
     el.replaceChildren();
@@ -323,7 +348,7 @@
       add(r.label);
       add(r.median == null ? 'No sales' : fmt(r.median), 'num').style.fontWeight = '600';
       add(r.n + ' in ' + r.win + ' months' + (r.n && r.n < 3 ? ' (thin)' : ''), 'num');
-      add(r.gap ?? '—', 'num ' + (r.vs == null ? '' : r.vs <= 0 ? 'good' : 'bad'));
+      add(r.gap ?? '—', 'num' + (r.vs != null && r.vs <= 0 ? ' good' : ''));
       el.append(tr);
     }
   });
@@ -455,6 +480,27 @@
       el.append(li);
     }
   });
+  for (const [name, field] of [['l30n', 'n'], ['l30s', 's']]) {
+    dash.draw(name, (el) => { const d = dash.data('list2030n'); el.textContent = d.status === 'ok' && d.data.length ? String(d.data[0][field]) : '—'; });
+  }
+  const l30 = (el, confirmed, empty) => {
+    const d = dash.data('list2030');
+    el.replaceChildren();
+    if (d.status === 'error') { none(el, 'The listings failed to load.'); return; }
+    if (d.status !== 'ok') { none(el, '—'); return; }
+    const rows = d.data.filter((r) => r.confirmed === confirmed);
+    if (!rows.length) { none(el, empty); return; }
+    for (const r of rows) {
+      const li = document.createElement('li');
+      link(li, r.year + ' ' + r.trim + (r.body ? ' ' + r.body : ''), r.url);
+      li.append(' · ');
+      g25span(li, fmt(r.price), 'list2030', 'price', 'id=' + r.id);
+      li.append(' · ' + (r.ext_color || 'color not recorded') + ' · ' + (r.miles != null ? d3.format(',')(r.miles) + ' miles' : 'mileage not recorded') + (r.body ? '' : ' · body style not recorded') + (r.seller ? ' · ' + r.seller : '') + (r.todo ? ' · ' + r.todo : '') + (r.checked ? ' · last checked ' + showDate(parse(r.checked)) : ''));
+      el.append(li);
+    }
+  };
+  dash.draw('l30ok', (el) => l30(el, true, 'No confirmed car at this price right now.'));
+  dash.draw('l30un', (el) => l30(el, false, 'No other cars at this price right now.'));
   dash.draw('g25est', (el) => {
     const d = dash.data('gts25est');
     const t = d.status === 'ok' && d.data.length ? d.data[0].text : '';
