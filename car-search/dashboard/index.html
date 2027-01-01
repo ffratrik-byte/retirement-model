@@ -347,7 +347,7 @@
       .sort((a, b) => d3.ascending(a.cr, b.cr) || d3.ascending(a.price, b.price))
   });
   dash.calc('pick2030', {
-    title: 'Best value within the budget today',
+    title: 'Best price compared with its target, within the budget today',
     description: 'The first car in the best deals list that is also a base Carrera or Carrera S of model year 2022 to 2026 at $125,000 or less, confirmed available with no accidents reported.',
     inputs: ['deals', 'list2030'],
     fn: (deals, list) => { const c = new Map(list.filter((r) => r.confirmed).map((r) => [r.id, r])); return deals.filter((r) => c.has(r.id)).slice(0, 1).map((r) => ({...c.get(r.id), target: r.target, tbasis: r.tbasis, vs: r.vs})); }
@@ -466,8 +466,8 @@
     if (!d) return;
     if (!d.length) { empty(el, 'No confirmed car is within the budget right now.'); return; }
     const r = d[0], name = nameOf(r);
-    const p = make('div', 'pt-body', make('p', 'pt-kicker', 'Best value within your budget today'), make('p', 'pt-name', link(name, r.url)), price(r, 'pick2030'));
-    p.append(vsTarget(r), colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', 'The target is the median auction price of the ' + basis(r.tbasis) + '.'));
+    const p = make('div', 'pt-body', make('p', 'pt-kicker', 'Best price compared with its target, within your budget today'), make('p', 'pt-name', link(name, r.url)), price(r, 'pick2030'));
+    p.append(vsTarget(r), colorLine(r.ext_color, ', ' + miles(r.miles)), make('p', 'pt-facts pt-soft', r.seller), make('p', 'pt-facts pt-soft', 'The target is the median auction price of the ' + basis(r.tbasis) + '. A low price can have a reason, so read the full history report and ask how long the car has been for sale.'));
     el.append(shot(r, name, false, true), p);
   });
 
