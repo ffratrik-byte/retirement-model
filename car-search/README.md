@@ -10,6 +10,7 @@
 
 `damage_history`: `clean` (CARFAX, AutoCheck, or the Cars.com/CarGurus history section shows no accidents and a clean title), `reported`, `suspected`, or `unknown`.
 A clean title alone is not `clean`.
+A seller's own word is not enough either, so cars from The Mart (the Porsche Club of America's classified ads, added 2027-01-01) are `unknown` until a report has been seen, or `reported` when the seller names an accident, damage or a rebuilt title. Their prices are asking prices and never go in `sales.csv`. HANDOFF.md says how to read the site.
 
 `sport_chrono` and `audio` (Bose, Burmester, or base) are filled from the dealer page or window sticker; blank means not yet checked.
 
